@@ -1,0 +1,258 @@
+{
+ "_about": "초급 알바 공고 14개. pay는 원(경제 B: 근무 종료 때 한 번 지급, 회당 금액). hp는 근무 체력 소모(도보 이동 소모는 따로, 시간당 4). 보수와 소모는 GAME_DESIGN 공고 14개 표를 따른다(시험값). start는 시작 시각, hours는 근무 시간(표에 없어 이전 값 유지, 임시). need는 지원 능력 조건(안쪽 사전 하나가 한 가지 조건, 목록은 '또는', 없으면 조건 없음, GAME_DESIGN 공고 14개 표 2026-12-21 시험값, 같은 일의 시간대별 조건은 같다). tags: service 손님 응대, physical 몸 쓰는 일, night 야간, event 행사 진행. 오전(12시 전 시작)은 morning이 저절로 붙는다.",
+ "list": [
+  {
+   "id": "market_display",
+   "place": "market",
+   "title": "생활용품 진열",
+   "start": "09:00",
+   "hours": 4,
+   "pay": 60000,
+   "hp": 32,
+   "tags": [],
+   "grow": "경제",
+   "career": "유통",
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 6만 원·체력 소모 32, 시험값, 2026-12-21).",
+   "trial": true
+  },
+  {
+   "id": "market_display_pm",
+   "place": "market",
+   "title": "생활용품 진열 (오후)",
+   "start": "13:00",
+   "hours": 4,
+   "pay": 60000,
+   "hp": 32,
+   "tags": [],
+   "grow": "경제",
+   "career": "유통",
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 6만 원·체력 소모 32, 시험값, 2026-12-21).",
+   "trial": true
+  },
+  {
+   "id": "bookstore",
+   "place": "bookstore",
+   "title": "신간 정리",
+   "start": "10:00",
+   "hours": 5,
+   "pay": 70000,
+   "hp": 45,
+   "tags": [],
+   "need": [{"감성": 13}],
+   "grow": "감성",
+   "career": "창작",
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 7만 원·체력 소모 45, 시험값, 2026-12-21). 시각·시간은 시작 10:00은 기획에 없음, 임시",
+   "trial": true
+  },
+  {
+   "id": "office",
+   "place": "office_park",
+   "title": "자료 입력",
+   "start": "09:00",
+   "hours": 5,
+   "pay": 70000,
+   "hp": 47,
+   "tags": [],
+   "need": [{"지력": 15}],
+   "grow": "지력",
+   "career": "사무",
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 7만 원·체력 소모 47, 시험값, 2026-12-21).",
+   "trial": true
+  },
+  {
+   "id": "office_pm",
+   "place": "office_park",
+   "title": "자료 입력 (오후)",
+   "start": "14:00",
+   "hours": 5,
+   "pay": 70000,
+   "hp": 47,
+   "tags": [],
+   "need": [{"지력": 15}],
+   "grow": "지력",
+   "career": "사무",
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 7만 원·체력 소모 47, 시험값, 2026-12-21). 시각·시간은 오후 14:00은 기획에 없음, 임시",
+   "trial": true
+  },
+  {
+   "id": "cafe",
+   "place": "cafe",
+   "title": "주문 접수",
+   "start": "09:00",
+   "hours": 6,
+   "pay": 80000,
+   "hp": 57,
+   "tags": [
+    "service"
+   ],
+   "need": [{"화술": 15}],
+   "grow": "화술",
+   "career": "서비스",
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 8만 원·체력 소모 57, 시험값, 2026-12-21).",
+   "trial": true
+  },
+  {
+   "id": "cafe_eve",
+   "place": "cafe",
+   "title": "주문 접수 (저녁)",
+   "start": "16:00",
+   "hours": 6,
+   "pay": 80000,
+   "hp": 57,
+   "tags": [
+    "service"
+   ],
+   "need": [{"화술": 15}],
+   "grow": "화술",
+   "career": "서비스",
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 8만 원·체력 소모 57, 시험값, 2026-12-21). 시각·시간은 저녁 16:00~22:00은 기획에 없음, 임시",
+   "trial": true
+  },
+  {
+   "id": "warehouse",
+   "place": "warehouse",
+   "title": "포장 (점심 제공)",
+   "start": "13:00",
+   "hours": 6,
+   "pay": 80000,
+   "hp": 58,
+   "tags": [
+    "physical"
+   ],
+   "need": [{"체력": 15}],
+   "grow": "체력",
+   "career": "현장",
+   "meal_full": 40,
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 8만 원·체력 소모 58, 시험값, 2026-12-21). 시각·시간은 보수·체력·식사량은 기획에 없음, 임시",
+   "trial": true
+  },
+  {
+   "id": "dock",
+   "place": "dock",
+   "title": "단기 하역",
+   "start": "09:00",
+   "hours": 6,
+   "pay": 110000,
+   "hp": 66,
+   "tags": [
+    "physical"
+   ],
+   "need": [{"체력": 20}],
+   "grow": "체력",
+   "career": "현장",
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 11만 원·체력 소모 66, 시험값, 2026-12-21).",
+   "trial": true
+  },
+  {
+   "id": "kitchen",
+   "place": "market_food",
+   "title": "주방 보조",
+   "start": "11:00",
+   "hours": 6,
+   "pay": 90000,
+   "hp": 58,
+   "tags": [],
+   "need": [{"리더십": 15}, {"화술": 18}],
+   "grow": "리더십",
+   "career": "외식",
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 9만 원·체력 소모 58, 시험값, 2026-12-21).",
+   "trial": true
+  },
+  {
+   "id": "night_store",
+   "place": "moonlight",
+   "title": "심야 계산",
+   "start": "20:00",
+   "hours": 8,
+   "pay": 120000,
+   "hp": 62,
+   "tags": [
+    "night"
+   ],
+   "need": [{"지력": 20}],
+   "grow": "경제",
+   "career": "유통",
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 12만 원·체력 소모 62, 시험값, 2026-12-21).",
+   "trial": true
+  },
+  {
+   "id": "event",
+   "place": "plaza",
+   "title": "행사 진행",
+   "start": "10:00",
+   "hours": 6,
+   "pay": 90000,
+   "hp": 50,
+   "tags": [
+    "event"
+   ],
+   "need": [{"화술": 20}],
+   "grow": "화술",
+   "career": "공연",
+   "days": "odd",
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 9만 원·체력 소모 50, 시험값, 2026-12-21). 시각·시간은 행사는 홀수 날만 연다(기획에 없음, 임시)",
+   "trial": true
+  },
+  {
+   "id": "demo",
+   "place": "plaza",
+   "title": "체험관 시연 진행",
+   "start": "10:00",
+   "hours": 6,
+   "pay": 90000,
+   "hp": 50,
+   "tags": [
+    "event"
+   ],
+   "need": [{"화술": 20}],
+   "grow": "화술",
+   "career": "공연",
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 9만 원·체력 소모 50, 시험값, 2026-12-21).",
+   "trial": true
+  },
+  {
+   "id": "guide",
+   "place": "plaza",
+   "title": "방문객 안내",
+   "start": "16:00",
+   "hours": 3,
+   "pay": 40000,
+   "hp": 24,
+   "tags": [],
+   "grow": "화술",
+   "career": "공연",
+   "src": "GAME_DESIGN 첫머리 '07 공고 14개' 표(회당 4만 원·체력 소모 24, 시험값, 2026-12-21). 시각·시간은 시간·보수·체력은 기획에 없음, 임시",
+   "trial": true
+  },
+  {
+   "id": "app_test",
+   "place": "engine_room",
+   "title": "앱 사용성 검사",
+   "start": "13:00",
+   "hours": 4,
+   "pay": 70000,
+   "hp": 40,
+   "tags": [],
+   "need": [{"지력": 15}],
+   "grow": "지력",
+   "career": "기술",
+   "src": "GAME_DESIGN 3단계 07 8개 직군 표(기술 직군 대표 알바 '앱 사용성 검사', 지력). 보수·소모·시각·조건은 기획에 없어 자료 입력과 같게 둔 임시값(2편에서 기술 직군 경력을 쌓을 알바가 없어서 추가)",
+   "trial": true
+  },
+  {
+   "id": "lab_record",
+   "place": "archive",
+   "title": "연구 기록 정리",
+   "start": "15:00",
+   "hours": 4,
+   "pay": 70000,
+   "hp": 40,
+   "tags": [],
+   "need": [{"지력": 15}],
+   "grow": "지력",
+   "career": "기술",
+   "src": "GAME_DESIGN 3단계 07 8개 직군 표(기술 직군 대표 알바 '연구 기록 정리', 지력). 보수·소모·시각·조건은 기획에 없어 임시값",
+   "trial": true
+  }
+ ]
+}

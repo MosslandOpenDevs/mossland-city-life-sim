@@ -1,0 +1,416 @@
+{
+ "_about": "지구와 장소. zone은 이동 시간 계산 단위(지구 또는 중앙공원). actions는 그 장소 하단 행동칸(activities.json 아이디, work는 그 장소 공고 보기).",
+ "districts": [
+  {
+   "id": "ondeul",
+   "name": "온뜰",
+   "use": "주거"
+  },
+  {
+   "id": "moajang",
+   "name": "모아장",
+   "use": "상업"
+  },
+  {
+   "id": "solje",
+   "name": "솔재",
+   "use": "교육·의료"
+  },
+  {
+   "id": "mulbi",
+   "name": "물비늘",
+   "use": "관광·휴양"
+  },
+  {
+   "id": "hangyeol",
+   "name": "한결",
+   "use": "행정"
+  },
+  {
+   "id": "dongteul",
+   "name": "동틀항",
+   "use": "산업"
+  },
+  {
+   "id": "byeol",
+   "name": "별무대",
+   "use": "문화·체육"
+  },
+  {
+   "id": "geumbit",
+   "name": "금빛강변",
+   "use": "금융·업무"
+  }
+ ],
+ "park": {
+  "id": "park",
+  "name": "중앙공원",
+  "use": "공용 출발점"
+ },
+ "src": "3단계 04 지도에서 보는 위치, 기존 랜드마크 7곳",
+ "list": [
+  {
+   "id": "lodging",
+   "name": "새봄 임시 숙소",
+   "zone": "ondeul",
+   "desc": "이주민이 30일 동안 공짜로 지내는 방",
+   "actions": [],
+   "people": [
+    "boss"
+   ]
+  },
+  {
+   "id": "city_gate",
+   "name": "시티 게이트",
+   "zone": "ondeul",
+   "desc": "이주 안내를 하는 도시의 문",
+   "actions": [
+    "look"
+   ],
+   "people": [
+    "boss"
+   ]
+  },
+  {
+   "id": "moonlight",
+   "name": "달빛편의점",
+   "zone": "ondeul",
+   "desc": "밤새 불이 켜진 동네 편의점",
+   "actions": [
+    "eat_out",
+    "work"
+   ]
+  },
+  {
+   "id": "park",
+   "name": "중앙공원",
+   "zone": "park",
+   "desc": "벤치와 무료 급식소가 있는 공원",
+   "actions": [
+    "free_meal"
+   ]
+  },
+  {
+   "id": "office_park",
+   "name": "시티오피스 공원 지점",
+   "zone": "park",
+   "desc": "공원 동문 옆 작은 사무실",
+   "actions": [
+    "work"
+   ]
+  },
+  {
+   "id": "market",
+   "name": "중앙시장",
+   "zone": "moajang",
+   "desc": "생활용품과 먹거리가 모인 시장",
+   "actions": [
+    "work"
+   ]
+  },
+  {
+   "id": "market_food",
+   "name": "시장식당",
+   "zone": "moajang",
+   "desc": "국밥 냄새가 나는 시장 안 식당",
+   "actions": [
+    "eat_out",
+    "work"
+   ]
+  },
+  {
+   "id": "cafe",
+   "name": "골목 카페",
+   "zone": "moajang",
+   "desc": "골목 끝의 작은 카페",
+   "actions": [
+    "work",
+    "eat_out"
+   ],
+   "people": [
+    "yunseo"
+   ]
+  },
+  {
+   "id": "bookstore",
+   "name": "책갈피 서점",
+   "zone": "moajang",
+   "desc": "시장 옆 조용한 서점",
+   "actions": [
+    "work"
+   ]
+  },
+  {
+   "id": "plaza",
+   "name": "중앙광장",
+   "zone": "moajang",
+   "desc": "행사장과 상설 체험관이 있는 광장",
+   "actions": [
+    "work",
+    "look"
+   ]
+  },
+  {
+   "id": "library",
+   "name": "열린도서관",
+   "zone": "solje",
+   "desc": "누구나 무료로 공부할 수 있는 도서관",
+   "actions": [
+    "library_study"
+   ]
+  },
+  {
+   "id": "beach",
+   "name": "해변",
+   "zone": "mulbi",
+   "desc": "바닷길 산책로가 시작되는 해변",
+   "actions": [
+    "look"
+   ]
+  },
+  {
+   "id": "agora",
+   "name": "아고라 홀",
+   "zone": "hangyeol",
+   "desc": "도시 토론 기록이 남는 곳",
+   "actions": [
+    "look"
+   ]
+  },
+  {
+   "id": "warehouse",
+   "name": "동부창고",
+   "zone": "dongteul",
+   "desc": "물류 상자가 쌓인 창고",
+   "actions": [
+    "work"
+   ]
+  },
+  {
+   "id": "dock",
+   "name": "화물부두",
+   "zone": "dongteul",
+   "desc": "화물선이 드나드는 부두",
+   "actions": [
+    "work"
+   ]
+  },
+  {
+   "id": "engine_room",
+   "name": "엔진 룸",
+   "zone": "dongteul",
+   "desc": "기술 프로젝트를 소개하는 곳",
+   "actions": [
+    "look"
+   ]
+  },
+  {
+   "id": "archive",
+   "name": "아카이브 박물관",
+   "zone": "byeol",
+   "desc": "도시 연혁을 모아 둔 박물관",
+   "actions": [
+    "look"
+   ]
+  },
+  {
+   "id": "signal",
+   "name": "시그널 타워",
+   "zone": "geumbit",
+   "desc": "도시 뉴스를 전하는 언덕 위 탑",
+   "actions": [
+    "look"
+   ]
+  },
+  {
+   "id": "hotel",
+   "name": "모스 호텔",
+   "zone": "mulbi",
+   "desc": "바닷가 언덕의 호텔. 로비에서 손님을 맞는다.",
+   "actions": [
+    "career"
+   ],
+   "employer": "hotel",
+   "trial": true
+  },
+  {
+   "id": "travel_agency",
+   "name": "바람길 여행사",
+   "zone": "mulbi",
+   "desc": "관광 상품을 짜고 손님을 상담하는 여행사.",
+   "actions": [
+    "career"
+   ],
+   "employer": "travel",
+   "trial": true
+  },
+  {
+   "id": "mart",
+   "name": "모아 마트",
+   "zone": "moajang",
+   "desc": "시장 옆 큰 마트. 진열과 계산을 맡는다.",
+   "actions": [
+    "career"
+   ],
+   "employer": "mart",
+   "trial": true
+  },
+  {
+   "id": "trade_office",
+   "name": "모스 유통 본사",
+   "zone": "geumbit",
+   "desc": "물건을 사들이는 유통회사 사무실.",
+   "actions": [
+    "career"
+   ],
+   "employer": "buying",
+   "trial": true
+  },
+  {
+   "id": "corp_hq",
+   "name": "모스그룹 본사",
+   "zone": "geumbit",
+   "desc": "강변의 높은 사무 빌딩.",
+   "actions": [
+    "career"
+   ],
+   "employer": "office",
+   "trial": true
+  },
+  {
+   "id": "bank",
+   "name": "모스은행 본점",
+   "zone": "geumbit",
+   "desc": "돈을 맡기고 찾는 은행 창구.",
+   "actions": [
+    "career"
+   ],
+   "employer": "bank",
+   "trial": true
+  },
+  {
+   "id": "logistics",
+   "name": "동틀 물류센터",
+   "zone": "dongteul",
+   "desc": "상자가 쉴 새 없이 오가는 물류센터.",
+   "actions": [
+    "career"
+   ],
+   "employer": "logistics",
+   "trial": true
+  },
+  {
+   "id": "build_site",
+   "name": "동틀 공사 현장",
+   "zone": "dongteul",
+   "desc": "크레인이 선 공사 현장.",
+   "actions": [
+    "career"
+   ],
+   "employer": "site",
+   "trial": true
+  },
+  {
+   "id": "kitchen",
+   "name": "한상 식당",
+   "zone": "moajang",
+   "desc": "불 앞에서 여럿이 손을 맞추는 큰 식당.",
+   "actions": [
+    "career"
+   ],
+   "employer": "kitchen",
+   "trial": true
+  },
+  {
+   "id": "bakery",
+   "name": "새벽 제과점",
+   "zone": "ondeul",
+   "desc": "아침마다 빵 냄새가 퍼지는 제과점.",
+   "actions": [
+    "career"
+   ],
+   "employer": "bakery",
+   "trial": true
+  },
+  {
+   "id": "publisher",
+   "name": "책마루 출판사",
+   "zone": "byeol",
+   "desc": "원고와 교정지가 쌓인 출판사.",
+   "actions": [
+    "career"
+   ],
+   "employer": "publish",
+   "trial": true
+  },
+  {
+   "id": "studio",
+   "name": "모양 스튜디오",
+   "zone": "byeol",
+   "desc": "그림과 글자를 만지는 디자인 스튜디오.",
+   "actions": [
+    "career"
+   ],
+   "employer": "design",
+   "trial": true
+  },
+  {
+   "id": "broadcast",
+   "name": "모스 방송국",
+   "zone": "byeol",
+   "desc": "생방송 불이 켜지는 방송국.",
+   "actions": [
+    "career"
+   ],
+   "employer": "report",
+   "trial": true
+  },
+  {
+   "id": "theater",
+   "name": "별무대 극장",
+   "zone": "byeol",
+   "desc": "무대와 촬영장이 있는 극장.",
+   "actions": [
+    "career"
+   ],
+   "employer": "actor",
+   "trial": true
+  },
+  {
+   "id": "it_firm",
+   "name": "엔진 테크",
+   "zone": "dongteul",
+   "desc": "화면과 코드가 가득한 IT 회사.",
+   "actions": [
+    "career"
+   ],
+   "employer": "dev",
+   "trial": true
+  },
+  {
+   "id": "lab",
+   "name": "솔재 연구소",
+   "zone": "solje",
+   "desc": "조용한 실험실과 기록실이 있는 연구소.",
+   "actions": [
+    "career"
+   ],
+   "employer": "lab",
+   "trial": true
+  }
+ ],
+ "people": {
+  "boss": {
+   "name": "사장님",
+   "about": "이주민의 첫 일거리를 챙겨 주는 동네 어른",
+   "src": "3단계 11"
+  },
+  "yunseo": {
+   "name": "윤서",
+   "full_name": "서윤서",
+   "about": "골목 카페 동료",
+   "src": "3단계 11",
+   "needs_job_at": "cafe"
+  }
+ }
+}

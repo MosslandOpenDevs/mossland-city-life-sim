@@ -1,0 +1,75 @@
+{
+  "_source": "16_큰줄기_첫판.md 5-2(거리 칸), 5-3(탈것). 2026-12-15 메인: 집으로 가는 이동은 체력이 모자라도 된다(도착하면 체력 0).",
+  "_note": "distance는 칸. 같은 구역 안은 공짜. per_step은 칸마다. subway_long_steps 이상이면 지하철 값이 money_long.",
+  "distance": {
+    "npc_alley": {
+      "npc_alley": 0,
+      "city_gate": 1,
+      "signal_tower": 2,
+      "agora": 1,
+      "bridge_gate": 3
+    },
+    "city_gate": {
+      "npc_alley": 1,
+      "city_gate": 0,
+      "signal_tower": 1,
+      "agora": 2,
+      "bridge_gate": 2
+    },
+    "signal_tower": {
+      "npc_alley": 2,
+      "city_gate": 1,
+      "signal_tower": 0,
+      "agora": 1,
+      "bridge_gate": 3
+    },
+    "agora": {
+      "npc_alley": 1,
+      "city_gate": 2,
+      "signal_tower": 1,
+      "agora": 0,
+      "bridge_gate": 2
+    },
+    "bridge_gate": {
+      "npc_alley": 3,
+      "city_gate": 2,
+      "signal_tower": 3,
+      "agora": 2,
+      "bridge_gate": 0
+    }
+  },
+  "vehicles": {
+    "walk": {
+      "name": "걷기",
+      "energy_per_step": 6,
+      "hunger_per_step": 3,
+      "money": 0,
+      "stress": 0
+    },
+    "subway": {
+      "name": "지하철·버스",
+      "energy": 3,
+      "hunger": 1,
+      "stress": 1,
+      "money": 1500,
+      "money_long": 1800,
+      "long_steps": 3
+    },
+    "taxi": {
+      "name": "택시",
+      "money": 6000,
+      "money_per_step": 3000
+    },
+    "car": {
+      "name": "내 차",
+      "money_per_step": 1000,
+      "needs_car": true
+    }
+  },
+  "vehicle_order": [
+    "walk",
+    "subway",
+    "taxi",
+    "car"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_note": "화자. style: talk(이름표 + 대사), narration(해설, 이름 없음), system(화면 문구 줄), mono(주인공 혼잣말). art는 전신 그림(투명), face는 얼굴 원으로 잘라 쓸 칸 [x, y, 너비, 높이](전신 그림의 위쪽). color는 그림이 없을 때 자리 색. bubble_anchor [가로, 세로]: 말풍선 꼬리가 가리킬 입 자리(전신 그림 크기에 대한 비율, 2026-12-16). 없으면 face 칸에서 셈(가로 가운데, 세로 75%), face도 없으면 [0.5, 0.15]. 2026-12-16 촘촘한 홈: crop.<장면>{scale 그림 배율, cx 가운데 x, top 그림 위 끝 y, ref_w 기준 카드 폭 688}(home 그림 카드, talk 대화 카드, 값은 시안 설명.md), job_line(인물 카드 '하는 일'), first_scene(처음 만난 장면 id, 저장 seen의 first 시각), together(같이 한 일: count 저장 횟수 이름, name 보이는 이름).",
+  "speakers": {
+    "boss": {"name": "붕어빵 사장님", "style": "talk", "color": "#c98a4b", "art": "res://assets/art/people/boss_bungeoppang.webp", "face": [218, 0, 260, 260], "bubble_anchor": [0.47, 0.2], "crop": {"home": {"scale": 0.74, "cx": 410, "top": 24, "ref_w": 688}, "talk": {"scale": 1.06, "cx": 380, "top": 34, "ref_w": 688}}, "job_line": "붕어빵 노점(새벽부터 밤까지)", "first_scene": "boss_meet", "together": [{"count": "job_stall", "name": "노점 돕기"}, {"count": "meal_bread3", "name": "붕어빵 사 먹기"}]},
+    "alpha": {"name": "알파 리포터", "style": "talk", "color": "#2f4a7a", "art": "res://assets/art/people/alpha_reporter.webp", "face": [224, 0, 260, 260], "crop": {"home": {"scale": 0.74, "cx": 410, "top": 24, "ref_w": 688}, "talk": {"scale": 1.06, "cx": 380, "top": 34, "ref_w": 688}}, "job_line": "시그널 타워 리포터"},
+    "omg": {"name": "박오마이갓", "style": "talk", "color": "#e8792e", "art": "res://assets/art/people/park_omygod.webp", "face": [224, 0, 260, 260], "crop": {"home": {"scale": 0.74, "cx": 410, "top": 24, "ref_w": 688}, "talk": {"scale": 1.06, "cx": 380, "top": 34, "ref_w": 688}}},
+    "bank": {"name": "은행 직원", "style": "talk", "color": "#4c6a8a", "art": "res://assets/art/people/bank_clerk.webp", "face": [224, 0, 260, 260], "crop": {"home": {"scale": 0.74, "cx": 410, "top": 24, "ref_w": 688}, "talk": {"scale": 1.06, "cx": 380, "top": 34, "ref_w": 688}}, "job_line": "은행 지점 창구"},
+    "doctor": {"name": "의사", "style": "talk", "color": "#7aa0b0", "art": "res://assets/art/people/doctor.webp", "face": [223, 0, 260, 260], "crop": {"home": {"scale": 0.74, "cx": 410, "top": 24, "ref_w": 688}, "talk": {"scale": 1.06, "cx": 380, "top": 34, "ref_w": 688}}},
+    "interviewer": {"name": "면접관", "style": "talk", "color": "#6a6a8a", "art": "res://assets/art/people/interviewer.webp", "face": [223, 0, 260, 260], "crop": {"home": {"scale": 0.74, "cx": 410, "top": 24, "ref_w": 688}, "talk": {"scale": 1.06, "cx": 380, "top": 34, "ref_w": 688}}},
+    "guide_moa": {"name": "모아", "style": "talk", "color": "#5a7fb0", "art": "res://assets/art/people/guide_moa.webp", "face": [224, 0, 260, 260], "stands_at": ["intro_night"], "crop": {"home": {"scale": 0.74, "cx": 410, "top": 24, "ref_w": 688}, "talk": {"scale": 1.06, "cx": 380, "top": 34, "ref_w": 688}}, "job_line": "콜로니 이민 안내원"},
+    "me": {"name": "나", "style": "mono", "color": "#8a7a6a"},
+    "narration": {"name": "", "style": "narration"},
+    "system": {"name": "", "style": "system"}
+  }
+}

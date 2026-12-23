@@ -1,0 +1,2293 @@
+{
+ "_note": "design/script/first-version/scenes.md 를 game/tools/script_convert.py로 옮긴 것. 손으로 고치지 않는다: 원고를 고치고 다시 옮긴다. 문장·조건은 원고 그대로, 효과는 알바·밥 묶음만 act로 바꿨다(game/data/README.md 원고와 다른 점).",
+ "scenes": {
+  "day1_welcome": {
+   "_src": "first-version/scenes.md 1-1",
+   "part": "1a",
+   "screen": "place",
+   "bare": true,
+   "place": "intro_night",
+   "display": "dialogue",
+   "speakers": [
+    "guide_moa"
+   ],
+   "when": "!flag:seen_welcome",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "guide_moa",
+     "text": "여러분들 모스랜드 시티에 오신 걸 환영합니다. 이곳에서 여러분들은 모스랜드의 세상을 사실 수 있습니다."
+    },
+    {
+     "_n": 2,
+     "who": "guide_moa",
+     "text": "돈 0원. 그러나 여러분들은 이곳에서 돈을 모아, 멋진 세상에서 다시 시작합시다."
+    }
+   ],
+   "choices": [
+    {
+     "text": "(탭)",
+     "do": "ui open name_age; flag seen_welcome",
+     "next": "day1_arrive"
+    }
+   ]
+  },
+  "day1_arrive": {
+   "_src": "first-version/scenes.md 2-1",
+   "part": "1a",
+   "screen": "place",
+   "weather_overlay": true,
+   "place": "place_citygate",
+   "display": "dialogue",
+   "speakers": [],
+   "when": "flag:seen_welcome and !flag:day1_arrived",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "me",
+     "text": "시티 게이트. 통장 {balance}. 정말 빈손이다."
+    },
+    {
+     "_n": 2,
+     "who": "narration",
+     "text": "휴대폰이 한 번 울렸다.",
+     "do": "ui show phone_button"
+    },
+    {
+     "_n": 3,
+     "who": "system",
+     "text": "{player.name} 씨, NPC 골목 붕어빵 가게 밑 지하 단칸방이 비어 있어요"
+    }
+   ],
+   "choices": [
+    {
+     "text": "(탭)",
+     "do": "flag day1_arrived; ui open travel:npc_alley",
+     "next": "map_first"
+    }
+   ]
+  },
+  "map_first": {
+   "_src": "first-version/scenes.md 2-2",
+   "part": "1a",
+   "screen": "sheet",
+   "place": "",
+   "display": "sheet",
+   "speakers": [],
+   "when": "flag:day1_arrived and !flag:map_seen",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "me",
+     "text": "지하철도 택시도 돈이 든다. 걷자."
+    }
+   ],
+   "end": "flag map_seen"
+  },
+  "boss_meet": {
+   "_src": "first-version/scenes.md 2-3",
+   "part": "1a",
+   "screen": "place",
+   "weather_overlay": true,
+   "place": "place_npc_alley",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "zone==npc_alley and flag:map_seen and !flag:met_boss",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "boss",
+     "face": "기본",
+     "text": "빈손이구먼."
+    },
+    {
+     "_n": 2,
+     "who": "boss",
+     "face": "웃음",
+     "text": "젊구먼. 몸이 재산이야.",
+     "if": "player_age<=24"
+    },
+    {
+     "_n": 3,
+     "who": "boss",
+     "face": "기본",
+     "text": "딱 일할 나이네.",
+     "if": "player_age>=25 and player_age<=32"
+    },
+    {
+     "_n": 4,
+     "who": "boss",
+     "face": "기본",
+     "text": "늦었다 생각 마. 여기선 다 새로 시작이야.",
+     "if": "player_age>=33"
+    },
+    {
+     "_n": 5,
+     "who": "boss",
+     "face": "웃음",
+     "text": "맑네. 마침 손이 모자라. 반죽 좀 도울래?",
+     "if": "weather_id==clear"
+    },
+    {
+     "_n": 6,
+     "who": "boss",
+     "face": "기본",
+     "text": "흐리네. 마침 손이 모자라. 반죽 좀 도울래?",
+     "if": "weather_id==cloudy"
+    },
+    {
+     "_n": 7,
+     "who": "boss",
+     "face": "놀람",
+     "text": "오로라 뜬 날이네. 반죽 좀 도울래?",
+     "if": "weather_id==aurora"
+    },
+    {
+     "_n": 8,
+     "who": "boss",
+     "face": "걱정",
+     "text": "바람이 거세. 노점은 공쳐. 배달이 대목이야.",
+     "if": "weather_id==storm"
+    },
+    {
+     "_n": 9,
+     "who": "boss",
+     "face": "기본",
+     "text": "안개라 손님이 뜸해. 오늘은 배달이 낫겠다.",
+     "if": "weather_id==foggy"
+    }
+   ],
+   "choices": [
+    {
+     "text": "노점 돕기 · 예상 {pay.stall}",
+     "if": "weather_id!=storm and weather_id!=foggy",
+     "do": "flag met_boss; flag day1_roomed; like boss +{like.talk}; flag weather_hint_seen_today; act job.stall",
+     "next": "after"
+    },
+    {
+     "text": "배달 · 예상 {pay.delivery}",
+     "if": "weather_id==storm or weather_id==foggy",
+     "do": "flag met_boss; flag day1_roomed; like boss +{like.talk}; flag weather_hint_seen_today; act job.delivery",
+     "next": "after"
+    },
+    {
+     "text": "먼저 둘러볼게요",
+     "do": "flag met_boss; flag day1_roomed",
+     "next": "hub"
+    }
+   ]
+  },
+  "phone_first_open": {
+   "_src": "first-version/scenes.md 2-4",
+   "part": "1a",
+   "screen": "phone",
+   "place": "",
+   "display": "dialogue",
+   "speakers": [],
+   "when": "!flag:phone_opened",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "system",
+     "text": "휴대폰이에요. 돈과 정보는 여기서 봐요."
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "밥이랑 일은 직접 가서 해야지."
+    }
+   ],
+   "end": "flag phone_opened"
+  },
+  "job_result_stall": {
+   "_src": "first-version/scenes.md 3-1",
+   "part": "1a",
+   "screen": "place",
+   "place": "place_npc_alley",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "last_job==stall and job_stall<=1",
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "narration",
+     "text": "붕어빵 틀에 반죽을 붓고, 뒤집고, 또 붓는다."
+    },
+    {
+     "_n": 2,
+     "who": "boss",
+     "face": "놀람",
+     "text": "어라, 손이 제법 빠르네."
+    },
+    {
+     "_n": 3,
+     "insert": "event_first_money",
+     "if": "job_count==1"
+    },
+    {
+     "_n": 5,
+     "who": "system",
+     "text": "외상 갚음 −{repaid} → 남은 외상 {owed}",
+     "if": "repaid>0 and owed>0"
+    },
+    {
+     "_n": 6,
+     "who": "system",
+     "text": "외상 다 갚음 −{repaid}",
+     "if": "repaid>0 and owed==0"
+    },
+    {
+     "_n": 7,
+     "who": "boss",
+     "face": "웃음",
+     "text": "갚았구먼. 장부 쓸 맛이 나네.",
+     "if": "repaid>0 and !flag:first_repaid",
+     "do": "flag first_repaid"
+    },
+    {
+     "_n": 8,
+     "who": "boss",
+     "face": "기본",
+     "text": "맑은 날은 이래야지. 손님이 줄을 섰어.",
+     "if": "weather_id==clear"
+    },
+    {
+     "_n": 9,
+     "who": "boss",
+     "face": "놀람",
+     "text": "오로라 뜬 날이라 그런가, 손님이 몰렸네.",
+     "if": "weather_id==aurora"
+    },
+    {
+     "_n": 10,
+     "who": "boss",
+     "face": "걱정",
+     "text": "이런 날 노점은 파리만 날리지. 고맙다.",
+     "if": "weather_id==storm"
+    },
+    {
+     "_n": 11,
+     "who": "boss",
+     "face": "기본",
+     "text": "안개 낀 날은 손님이 뜸해. 그래도 해냈네.",
+     "if": "weather_id==foggy"
+    },
+    {
+     "_n": 12,
+     "who": "boss",
+     "face": "기본",
+     "text": "흐린 날은 무난하지. 꾸준히 팔렸어.",
+     "if": "weather_id==cloudy"
+    }
+   ],
+   "choices": [
+    {
+     "text": "(탭)",
+     "if": "!flag:rent_told",
+     "next": "boss_rent"
+    }
+   ],
+   "end": "like boss +{like.talk}"
+  },
+  "job_result_delivery": {
+   "_src": "first-version/scenes.md 3-2",
+   "part": "1a",
+   "screen": "place",
+   "place": "",
+   "display": "dialogue",
+   "speakers": [],
+   "when": "last_job==delivery and job_delivery<=1",
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "narration",
+     "text": "배달 가방을 메고 도시를 가로질렀다."
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "바람이 장난 아니다. 그래도 팁이 짭짤했다.",
+     "if": "weather_id==storm"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "맑아서 주문이 뜸하다. 걷는 시간이 길었다.",
+     "if": "weather_id==clear"
+    },
+    {
+     "_n": 4,
+     "who": "me",
+     "text": "안개 속에서 길을 헤맸지만 주문은 많았다.",
+     "if": "weather_id==foggy"
+    },
+    {
+     "_n": 5,
+     "who": "me",
+     "text": "무난한 하루였다. 주문이 꾸준히 들어왔다.",
+     "if": "weather_id==cloudy"
+    },
+    {
+     "_n": 6,
+     "who": "me",
+     "text": "오로라 뜬 날이라 다들 하늘만 본다. 주문은 보통.",
+     "if": "weather_id==aurora"
+    },
+    {
+     "_n": 7,
+     "insert": "event_first_money",
+     "if": "job_count==1"
+    },
+    {
+     "_n": 9,
+     "who": "system",
+     "text": "외상 갚음 −{repaid} → 남은 외상 {owed}",
+     "if": "repaid>0 and owed>0"
+    },
+    {
+     "_n": 10,
+     "who": "system",
+     "text": "외상 다 갚음 −{repaid}",
+     "if": "repaid>0 and owed==0"
+    },
+    {
+     "_n": 11,
+     "who": "me",
+     "text": "장부 한 칸이 지워졌다. 묘하게 뿌듯하다.",
+     "if": "repaid>0 and !flag:first_repaid",
+     "do": "flag first_repaid"
+    }
+   ],
+   "choices": [
+    {
+     "text": "(탭)",
+     "if": "!flag:rent_told and zone==npc_alley",
+     "do": "like boss +{like.talk}",
+     "next": "boss_rent"
+    }
+   ]
+  },
+  "job_result_conv": {
+   "_src": "first-version/scenes.md 3-3",
+   "part": "1a",
+   "screen": "place",
+   "place": "place_convenience",
+   "display": "dialogue",
+   "speakers": [],
+   "when": "last_job==conv and job_conv<=1",
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "narration",
+     "text": "편의점 계산대에 서서 바코드를 찍었다."
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "날씨가 어떻든 오늘도 한결같은 하루다."
+    },
+    {
+     "_n": 3,
+     "insert": "event_first_money",
+     "if": "job_count==1"
+    },
+    {
+     "_n": 5,
+     "who": "system",
+     "text": "외상 갚음 −{repaid} → 남은 외상 {owed}",
+     "if": "repaid>0 and owed>0"
+    },
+    {
+     "_n": 6,
+     "who": "system",
+     "text": "외상 다 갚음 −{repaid}",
+     "if": "repaid>0 and owed==0"
+    },
+    {
+     "_n": 7,
+     "who": "me",
+     "text": "장부 한 칸이 지워졌다. 묘하게 뿌듯하다.",
+     "if": "repaid>0 and !flag:first_repaid",
+     "do": "flag first_repaid"
+    },
+    {
+     "_n": 8,
+     "who": "me",
+     "text": "이런 날은 날씨 안 타는 자리가 든든하다.",
+     "if": "weather_id==storm or weather_id==foggy"
+    },
+    {
+     "_n": 9,
+     "who": "me",
+     "text": "맑은 날엔 노점이 더 벌었겠지. 그래도 든든하다.",
+     "if": "weather_id==clear"
+    },
+    {
+     "_n": 10,
+     "who": "me",
+     "text": "오로라 구경꾼은 노점으로 갔겠다. 여긴 늘 같다.",
+     "if": "weather_id==aurora"
+    },
+    {
+     "_n": 11,
+     "who": "me",
+     "text": "날씨 안 타는 자리가 든든하긴 하다.",
+     "if": "weather_id==cloudy"
+    }
+   ],
+   "choices": [
+    {
+     "text": "(탭)",
+     "if": "!flag:rent_told and zone==npc_alley",
+     "next": "boss_rent"
+    }
+   ]
+  },
+  "event_first_money": {
+   "_src": "first-version/scenes.md 3-4",
+   "part": "1a",
+   "screen": "card",
+   "place": "ev_first_pay",
+   "display": "card",
+   "speakers": [
+    "boss"
+   ],
+   "when": "job_count==1",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "system",
+     "text": "첫 돈",
+     "mark": "card_chip"
+    },
+    {
+     "_n": 2,
+     "who": "system",
+     "text": "첫 알바비가 들어왔다!",
+     "mark": "card_title"
+    },
+    {
+     "_n": 3,
+     "who": "system",
+     "text": "통장 0원 → {balance}",
+     "mark": "count_up"
+    },
+    {
+     "_n": 4,
+     "who": "boss",
+     "face": "웃음",
+     "text": "손 빠르네. 내일도 와.",
+     "if": "last_job==stall or last_job==cafe"
+    },
+    {
+     "_n": 5,
+     "who": "boss",
+     "face": "웃음",
+     "text": "(문자) 바람 속에 고생했다. 내일도 와.",
+     "if": "last_job==delivery"
+    },
+    {
+     "_n": 6,
+     "who": "boss",
+     "face": "웃음",
+     "text": "(문자) 첫 돈이구먼. 내일도 와.",
+     "if": "last_job==conv"
+    }
+   ]
+  },
+  "boss_rent": {
+   "_src": "first-version/scenes.md 3-5",
+   "part": "1a",
+   "screen": "place",
+   "place": "place_npc_alley",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "job_count>=1 and !flag:rent_told",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "boss",
+     "face": "기본",
+     "text": "잠깐, {player.name} 씨. 가게 밑 지하 단칸방이 비었어."
+    },
+    {
+     "_n": 2,
+     "who": "boss",
+     "face": "기본",
+     "text": "집세는 일주일에 {rent.room}. 벌어서 내."
+    },
+    {
+     "_n": 3,
+     "who": "boss",
+     "face": "기본",
+     "text": "첫 정산은 월요일. 첫 주는 이사 온 날부터 센 만큼만."
+    },
+    {
+     "_n": 4,
+     "who": "boss",
+     "face": "기본",
+     "text": "자, 방 열쇠. 문은 가게 뒤 계단 밑이야.",
+     "do": "item add room_key"
+    },
+    {
+     "_n": 5,
+     "who": "boss",
+     "face": "웃음",
+     "text": "붕어빵 한 봉지도 챙겨 가. 출출할 때 먹어.",
+     "do": "item add bungeoppang_bag"
+    }
+   ],
+   "choices": [
+    {
+     "text": "(탭)",
+     "if": "!flag:hunger_hint_seen and hunger>={need.hunger_notice}",
+     "next": "hunger_first"
+    }
+   ],
+   "end": "flag rent_told; like boss +{like.talk}"
+  },
+  "hunger_first": {
+   "_src": "first-version/scenes.md 4-1",
+   "part": "1a",
+   "screen": "place",
+   "place": "place_npc_alley",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "!flag:hunger_hint_seen and hunger>={need.hunger_notice}",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "narration",
+     "text": "배 속에서 꼬르륵 소리가 났다."
+    },
+    {
+     "_n": 2,
+     "who": "boss",
+     "face": "기본",
+     "text": "아까 준 봉지 먹어. 옆에 국밥집도 있고.",
+     "if": "item:bungeoppang_bag"
+    },
+    {
+     "_n": 3,
+     "who": "boss",
+     "face": "기본",
+     "text": "붕어빵이든 국밥이든 먹고 해.",
+     "if": "!item:bungeoppang_bag and money>={price.bread3}"
+    },
+    {
+     "_n": 4,
+     "who": "boss",
+     "face": "걱정",
+     "text": "돈 없으면 말을 해. 달아 둘게.",
+     "if": "!item:bungeoppang_bag and money<{price.bread3}"
+    },
+    {
+     "_n": 5,
+     "who": "system",
+     "text": "배고프면 아래 [밥]을 눌러 보세요"
+    }
+   ],
+   "choices": [
+    {
+     "text": "가방 붕어빵 먹기",
+     "if": "item:bungeoppang_bag",
+     "do": "act use.bungeoppang_bag",
+     "next": "after"
+    },
+    {
+     "text": "붕어빵 사 먹기",
+     "if": "!item:bungeoppang_bag",
+     "do": "ui highlight meal",
+     "next": "meal"
+    },
+    {
+     "text": "국밥집 가 보기",
+     "if": "money>={price.gukbap}",
+     "next": "gukbap_visit"
+    },
+    {
+     "text": "나중에요",
+     "next": "hub"
+    }
+   ],
+   "end": "flag hunger_hint_seen"
+  },
+  "app_food_first": {
+   "_src": "first-version/scenes.md 4-2",
+   "part": "1a",
+   "screen": "phone",
+   "place": "",
+   "display": "phone",
+   "speakers": [],
+   "when": "!flag:food_app_seen",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "system",
+     "text": "맛집 · 지금 있는 곳의 밥집부터 보여 줘요."
+    },
+    {
+     "_n": 2,
+     "who": "system",
+     "text": "값과 배고픔이 줄어드는 만큼이 같이 떠요."
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "비싼 집은 먹고 나면 마음도 좀 풀린대."
+    }
+   ],
+   "end": "flag food_app_seen"
+  },
+  "gukbap_visit": {
+   "_src": "first-version/scenes.md 4-3",
+   "part": "1a",
+   "screen": "place",
+   "place": "place_gukbap",
+   "display": "dialogue",
+   "speakers": [],
+   "when": "zone==npc_alley",
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "narration",
+     "text": "국밥집 문을 열자 김이 확 번졌다."
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "뜨끈한 거 한 그릇이면 되겠다."
+    },
+    {
+     "_n": 3,
+     "who": "narration",
+     "text": "뚝배기가 상 위에서 보글보글 끓는다.",
+     "if": "weather_id==storm or weather_id==foggy"
+    }
+   ],
+   "choices": [
+    {
+     "text": "국밥 · {price.gukbap}",
+     "if": "money>={price.gukbap}",
+     "do": "act food.gukbap",
+     "next": "after"
+    },
+    {
+     "text": "다음에 올게요",
+     "next": "hub"
+    }
+   ]
+  },
+  "meal": {
+   "_src": "first-version/scenes.md 4-4",
+   "part": "1a",
+   "screen": "place",
+   "place": "place_npc_alley",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "job_count>=1 and zone==npc_alley and meal_count<=2",
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "boss",
+     "face": "기본",
+     "text": "아까 준 봉지부터 먹어. 더 먹고 싶으면 말하고.",
+     "if": "item:bungeoppang_bag"
+    },
+    {
+     "_n": 2,
+     "who": "boss",
+     "face": "기본",
+     "text": "붕어빵 줄까? 세 개에 {price.bread3}.",
+     "if": "!item:bungeoppang_bag and money>={price.bread3}"
+    },
+    {
+     "_n": 3,
+     "who": "boss",
+     "face": "기본",
+     "text": "이런 날은 뜨끈한 국물이지.",
+     "if": "money>={price.bread3} and (weather_id==storm or weather_id==foggy)"
+    },
+    {
+     "_n": 4,
+     "who": "boss",
+     "face": "걱정",
+     "text": "돈 없으면 말을 해. 달아 둘게.",
+     "if": "money<{price.bread3}"
+    }
+   ],
+   "choices": [
+    {
+     "text": "가방 붕어빵 먹기",
+     "if": "item:bungeoppang_bag",
+     "do": "act use.bungeoppang_bag",
+     "next": "after"
+    },
+    {
+     "text": "붕어빵 세 개 · {price.bread3}",
+     "if": "money>={price.bread3}",
+     "do": "like boss +{like.meal}; act food.bread3",
+     "next": "after"
+    },
+    {
+     "text": "국밥집 가 보기 · {price.gukbap}",
+     "if": "money>={price.gukbap}",
+     "next": "gukbap_visit"
+    },
+    {
+     "text": "외상으로 붕어빵",
+     "if": "money<{price.bread3}",
+     "do": "like boss +{like.meal}; act food.bread3",
+     "next": "after"
+    },
+    {
+     "text": "나중에 먹을게요",
+     "next": "meal_skip"
+    }
+   ]
+  },
+  "meal_done_bread": {
+   "_src": "first-version/scenes.md 4-5",
+   "part": "1a",
+   "screen": "place",
+   "place": "",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "last_meal==bread and meal_bread3<=1",
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "narration",
+     "text": "따끈한 붕어빵이 속을 데웠다."
+    },
+    {
+     "_n": 2,
+     "who": "boss",
+     "face": "웃음",
+     "text": "팥 듬뿍 넣었지? 맛있다니 됐다."
+    },
+    {
+     "_n": 3,
+     "who": "boss",
+     "face": "기본",
+     "text": "장부에 달았어. 벌면 갚아. 이자 없어.",
+     "if": "flag:meal_on_credit"
+    }
+   ],
+   "end": "flag_clear meal_on_credit"
+  },
+  "meal_done_gukbap": {
+   "_src": "first-version/scenes.md 4-6",
+   "part": "1a",
+   "screen": "place",
+   "place": "",
+   "display": "dialogue",
+   "speakers": [],
+   "when": "last_meal==gukbap and meal_gukbap<=1",
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "narration",
+     "text": "뜨끈한 국물이 속까지 내려갔다."
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "살 것 같다. 배가 든든하다."
+    }
+   ]
+  },
+  "meal_skip": {
+   "_src": "first-version/scenes.md 4-7",
+   "part": "1a",
+   "screen": "place",
+   "place": "place_npc_alley",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "zone==npc_alley",
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "boss",
+     "face": "화남",
+     "text": "밥은 먹고 다녀! 쓰러지면 집세는 누가 내!",
+     "if": "money>={price.bread3}"
+    },
+    {
+     "_n": 2,
+     "who": "boss",
+     "face": "걱정",
+     "text": "배곯지 마. 돈 없으면 달아 둘 테니 와.",
+     "if": "money<{price.bread3}"
+    }
+   ]
+  },
+  "low_stamina_hint": {
+   "_src": "first-version/scenes.md 5-1",
+   "part": "1a",
+   "screen": "toast",
+   "place": "",
+   "display": "toast",
+   "speakers": [],
+   "when": "stamina<20 and !flag:low_hint_seen",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "system",
+     "text": "무리해서 일하면 쓰러져요. 집은 NPC 골목"
+    }
+   ],
+   "end": "flag low_hint_seen"
+  },
+  "day1_sleep": {
+   "_src": "first-version/scenes.md 6-1",
+   "part": "1a",
+   "screen": "place",
+   "place": "room_jjokbang",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "zone==npc_alley and flag:day1_roomed and !flag:day1_slept",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "narration",
+     "text": "지하 단칸방. 이불은 얇고, 작은 창으로 지나가는 발만 보인다."
+    },
+    {
+     "_n": 2,
+     "who": "narration",
+     "text": "창틀 위로 돔 너머 지구가 한 조각 걸려 있다."
+    },
+    {
+     "_n": 3,
+     "who": "system",
+     "text": "체력 +{sleep.stamina} · 다음 잠까지 {sleep.gap}"
+    },
+    {
+     "_n": 4,
+     "who": "narration",
+     "text": "위층 가게에서 사장님 목소리가 내려온다."
+    },
+    {
+     "_n": 5,
+     "who": "boss",
+     "face": "기본",
+     "text": "푹 자. 일어나면 반죽 같이 하자."
+    },
+    {
+     "_n": 6,
+     "who": "me",
+     "text": "이 도시에서 누가 나를 기다리는 건 처음이다."
+    },
+    {
+     "_n": 7,
+     "who": "system",
+     "text": "첫 정산은 월요일이에요. 집세 {rent.room}"
+    }
+   ],
+   "end": "flag day1_slept; flag promised_dough; like boss +{like.talk}"
+  },
+  "bark_job_done_a": {
+   "_src": "first-version/scenes.md 7-1",
+   "part": "1a",
+   "screen": "toast",
+   "place": "",
+   "display": "toast",
+   "speakers": [],
+   "when": "job_count>=1",
+   "weight": 1,
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "me",
+     "text": "반죽 냄새가 옷에 뱄다.",
+     "if": "last_job==stall"
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "오늘도 도시를 한 바퀴 돌았다.",
+     "if": "last_job==delivery"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "바코드 소리가 귀에 남았다.",
+     "if": "last_job==conv"
+    },
+    {
+     "_n": 4,
+     "who": "me",
+     "text": "커피 향이 코끝에 남았다.",
+     "if": "last_job==cafe"
+    },
+    {
+     "_n": 5,
+     "who": "me",
+     "text": "어깨가 뻐근하다. 그래도 뿌듯하다.",
+     "if": "last_job==dock"
+    },
+    {
+     "_n": 6,
+     "who": "system",
+     "text": "외상 갚음 −{repaid}",
+     "if": "repaid>0"
+    }
+   ]
+  },
+  "bark_job_done_b": {
+   "_src": "first-version/scenes.md 7-2",
+   "part": "1a",
+   "screen": "toast",
+   "place": "",
+   "display": "toast",
+   "speakers": [],
+   "when": "job_count>=1",
+   "weight": 1,
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "me",
+     "text": "손에 붕어빵 틀 열기가 남았다.",
+     "if": "last_job==stall"
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "다리가 천근이다.",
+     "if": "last_job==delivery"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "오늘도 한결같은 하루다.",
+     "if": "last_job==conv"
+    },
+    {
+     "_n": 4,
+     "who": "me",
+     "text": "컵이 손에 아직 따뜻하다.",
+     "if": "last_job==cafe"
+    },
+    {
+     "_n": 5,
+     "who": "me",
+     "text": "상자 무게가 팔에 남았다.",
+     "if": "last_job==dock"
+    },
+    {
+     "_n": 6,
+     "who": "system",
+     "text": "외상 갚음 −{repaid}",
+     "if": "repaid>0"
+    }
+   ]
+  },
+  "bark_job_done_c": {
+   "_src": "first-version/scenes.md 7-3",
+   "part": "1a",
+   "screen": "toast",
+   "place": "",
+   "display": "toast",
+   "speakers": [],
+   "when": "job_count>=1",
+   "weight": 1,
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "me",
+     "text": "팥 냄새가 따라온다.",
+     "if": "last_job==stall"
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "골목 지도가 머리에 새겨졌다.",
+     "if": "last_job==delivery"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "삑 소리가 아직 귀에서 난다.",
+     "if": "last_job==conv"
+    },
+    {
+     "_n": 4,
+     "who": "me",
+     "text": "라떼 아트가 조금 늘었다.",
+     "if": "last_job==cafe"
+    },
+    {
+     "_n": 5,
+     "who": "me",
+     "text": "허리를 한 번 펴 본다.",
+     "if": "last_job==dock"
+    },
+    {
+     "_n": 6,
+     "who": "system",
+     "text": "외상 갚음 −{repaid}",
+     "if": "repaid>0"
+    }
+   ]
+  },
+  "bark_meal_a": {
+   "_src": "first-version/scenes.md 7-4",
+   "part": "1a",
+   "screen": "toast",
+   "place": "",
+   "display": "toast",
+   "speakers": [],
+   "when": "meal_count>=1",
+   "weight": 1,
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "me",
+     "text": "붕어빵이 따끈하다.",
+     "if": "last_meal==bread"
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "국물이 속까지 내려간다.",
+     "if": "last_meal==gukbap"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "{meal.name} 한 그릇. 든든하다.",
+     "if": "last_meal!=bread and last_meal!=gukbap"
+    }
+   ]
+  },
+  "bark_meal_b": {
+   "_src": "first-version/scenes.md 7-5",
+   "part": "1a",
+   "screen": "toast",
+   "place": "",
+   "display": "toast",
+   "speakers": [],
+   "when": "meal_count>=1",
+   "weight": 1,
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "me",
+     "text": "팥이 달다. 기분이 풀린다.",
+     "if": "last_meal==bread"
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "한 그릇 비웠다. 살 것 같다.",
+     "if": "last_meal==gukbap"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "잘 먹었다. 다시 걸을 힘이 난다.",
+     "if": "last_meal!=bread and last_meal!=gukbap"
+    }
+   ]
+  },
+  "bark_meal_c": {
+   "_src": "first-version/scenes.md 7-6",
+   "part": "1a",
+   "screen": "toast",
+   "place": "",
+   "display": "toast",
+   "speakers": [],
+   "when": "meal_count>=1",
+   "weight": 1,
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "me",
+     "text": "식기 전에 먹길 잘했다.",
+     "if": "last_meal==bread"
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "깍두기까지 다 먹었다.",
+     "if": "last_meal==gukbap"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "배가 차니 마음도 차분하다.",
+     "if": "last_meal!=bread and last_meal!=gukbap"
+    }
+   ]
+  },
+  "bark_sleep_a": {
+   "_src": "first-version/scenes.md 7-7",
+   "part": "1a",
+   "screen": "toast",
+   "place": "room_jjokbang",
+   "display": "toast",
+   "speakers": [],
+   "when": "flag:day1_slept",
+   "weight": 1,
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "me",
+     "text": "창밖에 바람 소리가 요란하다. 이불이 따뜻하다.",
+     "if": "weather_id==storm"
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "창밖이 환하다. 눈만 잠깐 붙이자.",
+     "if": "weather_id==clear"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "흐린 하늘 아래 이불 속이 제일이다.",
+     "if": "weather_id==cloudy"
+    },
+    {
+     "_n": 4,
+     "who": "me",
+     "text": "안개 낀 창밖이 뿌옇다. 소리도 멀다.",
+     "if": "weather_id==foggy"
+    },
+    {
+     "_n": 5,
+     "who": "me",
+     "text": "창밖에 오로라가 흐른다. 보다 잠들 것 같다.",
+     "if": "weather_id==aurora"
+    }
+   ]
+  },
+  "bark_sleep_b": {
+   "_src": "first-version/scenes.md 7-8",
+   "part": "1a",
+   "screen": "toast",
+   "place": "room_jjokbang",
+   "display": "toast",
+   "speakers": [
+    "boss"
+   ],
+   "when": "flag:day1_slept",
+   "weight": 1,
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "boss",
+     "face": "기본",
+     "text": "(위층에서) 푹 자. 반죽은 또 있어.",
+     "if": "last_job==stall"
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "다리가 천근이다. 좀 눕자.",
+     "if": "last_job==delivery"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "바코드 소리가 아직 귀에 남았다.",
+     "if": "last_job==conv"
+    },
+    {
+     "_n": 4,
+     "who": "me",
+     "text": "커피 향이 아직 코끝에 남았다.",
+     "if": "last_job==cafe"
+    },
+    {
+     "_n": 5,
+     "who": "me",
+     "text": "허리가 이불에 녹는다.",
+     "if": "last_job==dock"
+    }
+   ]
+  },
+  "bark_sleep_c": {
+   "_src": "first-version/scenes.md 7-9",
+   "part": "1a",
+   "screen": "toast",
+   "place": "room_jjokbang",
+   "display": "toast",
+   "speakers": [],
+   "when": "flag:day1_slept",
+   "weight": 1,
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "me",
+     "text": "머리가 복잡하다. 일단 눈부터 감자.",
+     "if": "stress>=70"
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "배가 고파서 잠이 올까.",
+     "if": "stress<70 and hunger>=60"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "일어나면 뭘 해 볼까.",
+     "if": "stress<70 and hunger<60"
+    }
+   ]
+  },
+  "bark_move_a": {
+   "_src": "first-version/scenes.md 7-10",
+   "part": "1a",
+   "screen": "toast",
+   "place": "",
+   "display": "toast",
+   "speakers": [],
+   "when": "flag:map_seen",
+   "weight": 1,
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "me",
+     "text": "걷는 길도 동네 구경이다.",
+     "if": "last_move==walk"
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "지하철 창밖으로 불빛이 스친다.",
+     "if": "last_move==subway"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "택시는 편하다. 요금만 빼고.",
+     "if": "last_move==taxi"
+    },
+    {
+     "_n": 4,
+     "who": "me",
+     "text": "시동 걸고 한 번에 간다.",
+     "if": "last_move==car"
+    }
+   ]
+  },
+  "bark_move_b": {
+   "_src": "first-version/scenes.md 7-11",
+   "part": "1a",
+   "screen": "toast",
+   "place": "",
+   "display": "toast",
+   "speakers": [],
+   "when": "flag:map_seen",
+   "weight": 1,
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "me",
+     "text": "다리가 조금 무겁다.",
+     "if": "last_move==walk"
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "사람 틈에 끼어 서 있었다.",
+     "if": "last_move==subway"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "미터기 숫자가 무섭다.",
+     "if": "last_move==taxi"
+    },
+    {
+     "_n": 4,
+     "who": "me",
+     "text": "기름값이 눈에 밟힌다.",
+     "if": "last_move==car"
+    }
+   ]
+  },
+  "bark_move_c": {
+   "_src": "first-version/scenes.md 7-12",
+   "part": "1a",
+   "screen": "toast",
+   "place": "",
+   "display": "toast",
+   "speakers": [],
+   "when": "flag:map_seen",
+   "weight": 1,
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "me",
+     "text": "걷는 만큼 배가 꺼진다.",
+     "if": "last_move==walk"
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "환승 안내가 귀에 맴돈다.",
+     "if": "last_move==subway"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "기사님이 날씨 얘기를 하셨다.",
+     "if": "last_move==taxi"
+    },
+    {
+     "_n": 4,
+     "who": "me",
+     "text": "창문 너머로 동네를 구경한다.",
+     "if": "last_move==car"
+    }
+   ]
+  },
+  "hint_weather_storm": {
+   "_src": "first-version/scenes.md 8-1",
+   "part": "1b",
+   "screen": "place",
+   "weather_overlay": true,
+   "place": "place_npc_alley",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "weather_id==storm and !flag:weather_hint_seen_today",
+   "interval": "-",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "section": "d2",
+     "who": "boss",
+     "face": "걱정",
+     "text": "반죽 약속은 미루자. 바람이 거세.",
+     "if": "flag:promised_dough"
+    },
+    {
+     "_n": 2,
+     "section": "d2",
+     "who": "boss",
+     "face": "걱정",
+     "text": "바람이 거세다. 노점은 접고 배달이 낫겠어.",
+     "if": "!flag:promised_dough"
+    }
+   ],
+   "end": "flag weather_hint_seen_today"
+  },
+  "hint_weather_clear": {
+   "_src": "first-version/scenes.md 8-2",
+   "part": "1b",
+   "screen": "place",
+   "weather_overlay": true,
+   "place": "place_npc_alley",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "weather_id==clear and !flag:weather_hint_seen_today",
+   "interval": "-",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "section": "d2",
+     "who": "boss",
+     "face": "웃음",
+     "text": "맑네, {player.name} 씨. 약속대로 반죽 같이 하자.",
+     "if": "flag:promised_dough"
+    },
+    {
+     "_n": 2,
+     "section": "d2",
+     "who": "boss",
+     "face": "웃음",
+     "text": "맑네, {player.name} 씨. 노점에 손님 올 날씨야.",
+     "if": "!flag:promised_dough"
+    }
+   ],
+   "end": "flag weather_hint_seen_today"
+  },
+  "hint_weather_fog": {
+   "_src": "first-version/scenes.md 8-3",
+   "part": "1b",
+   "screen": "place",
+   "weather_overlay": true,
+   "place": "place_npc_alley",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "weather_id==foggy and !flag:weather_hint_seen_today",
+   "interval": "-",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "section": "d2",
+     "who": "boss",
+     "face": "기본",
+     "text": "반죽 약속은 미안한데, 안개라 배달이 낫겠어.",
+     "if": "flag:promised_dough"
+    },
+    {
+     "_n": 2,
+     "section": "d2",
+     "who": "boss",
+     "face": "기본",
+     "text": "안개가 짙네. 손님은 줄고 배달이 낫겠어.",
+     "if": "!flag:promised_dough"
+    }
+   ],
+   "end": "flag weather_hint_seen_today"
+  },
+  "day2_morning": {
+   "_src": "first-version/scenes.md 8-4",
+   "part": "1b",
+   "screen": "phone",
+   "weather_overlay": true,
+   "place": "room_jjokbang",
+   "display": "phone",
+   "speakers": [],
+   "when": "day>=2 and !flag:morning_seen",
+   "interval": "-",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "system",
+     "text": "창밖 날씨: {weather}"
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "도시 분위기는 \"{mood_text}\"래.",
+     "if": "mood_ok"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "오늘은 도시 소식이 조용하네.",
+     "if": "!mood_ok"
+    },
+    {
+     "_n": 4,
+     "who": "system",
+     "text": "진짜 도시 소식 · {news_1} ({news_1_src})",
+     "if": "news_1_ok"
+    },
+    {
+     "_n": 5,
+     "who": "system",
+     "text": "진짜 도시 소식 · {news_2} ({news_2_src})",
+     "if": "news_2_ok"
+    },
+    {
+     "_n": 6,
+     "who": "system",
+     "text": "오늘은 도시 신문이 쉬어요.",
+     "if": "!news_1_ok and !news_2_ok"
+    },
+    {
+     "_n": 7,
+     "who": "system",
+     "text": "오늘 정산일 · 집세 −{settle.rent}, 통신비 −{settle.phone}",
+     "if": "settle_today"
+    },
+    {
+     "_n": 8,
+     "who": "system",
+     "text": "다음 정산까지 {settle.days_left}일 · 집세 {rent.room}",
+     "if": "!settle_today"
+    },
+    {
+     "_n": 9,
+     "who": "system",
+     "text": "외상 장부에 {owed}이 있어요. 이자는 없어요.",
+     "if": "owed>0"
+    }
+   ],
+   "choices": [
+    {
+     "text": "(탭) 사장님께 가 보기",
+     "if": "!flag:boss_remembered and yesterday_job_count>=1",
+     "do": "flag morning_seen",
+     "next": "day2_remember"
+    },
+    {
+     "text": "(탭) 오늘 시작하기",
+     "if": "flag:boss_remembered or yesterday_job_count==0",
+     "do": "flag morning_seen",
+     "next": "hub"
+    }
+   ]
+  },
+  "day2_remember": {
+   "_src": "first-version/scenes.md 8-5",
+   "part": "1b",
+   "screen": "place",
+   "weather_overlay": true,
+   "place": "place_npc_alley",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "day>=2 and flag:morning_seen and !flag:boss_remembered",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "boss",
+     "face": "놀람",
+     "text": "어제 손이 빠르더라. 반죽 감이 있어.",
+     "if": "yesterday_job_id==stall"
+    },
+    {
+     "_n": 2,
+     "who": "boss",
+     "face": "걱정",
+     "text": "어제 상하차 뛰었다며? 허리는 괜찮아?",
+     "if": "yesterday_job_id==dock"
+    },
+    {
+     "_n": 3,
+     "who": "boss",
+     "face": "걱정",
+     "text": "어제 바람 센데 배달 다녔다며? 안 다쳤어?",
+     "if": "yesterday_job_id==delivery and yesterday_weather_id==storm"
+    },
+    {
+     "_n": 4,
+     "who": "boss",
+     "face": "기본",
+     "text": "어제 배달 다녔다며? 다리는 괜찮아?",
+     "if": "yesterday_job_id==delivery and yesterday_weather_id!=storm"
+    },
+    {
+     "_n": 5,
+     "who": "boss",
+     "face": "기본",
+     "text": "어제 편의점이었다며? 날씨 안 타는 자리지.",
+     "if": "yesterday_job_id==conv"
+    },
+    {
+     "_n": 6,
+     "who": "boss",
+     "face": "웃음",
+     "text": "어제 맑은 날 카페 일했다며? 커피 잘 팔렸지?",
+     "if": "yesterday_job_id==cafe and yesterday_weather_id==clear"
+    },
+    {
+     "_n": 7,
+     "who": "boss",
+     "face": "기본",
+     "text": "어제 흐린 날 카페 봤다며? 꾸준했겠구먼.",
+     "if": "yesterday_job_id==cafe and yesterday_weather_id==cloudy"
+    },
+    {
+     "_n": 8,
+     "who": "boss",
+     "face": "기본",
+     "text": "어제 안개 속에서 카페 봤다며? 수고했어.",
+     "if": "yesterday_job_id==cafe and yesterday_weather_id==foggy"
+    },
+    {
+     "_n": 9,
+     "who": "boss",
+     "face": "걱정",
+     "text": "어제 비바람에 카페 지켰다며? 손님 없었지?",
+     "if": "yesterday_job_id==cafe and yesterday_weather_id==storm"
+    },
+    {
+     "_n": 10,
+     "who": "boss",
+     "face": "놀람",
+     "text": "어제 오로라 날 카페 봤다며? 손님 몰렸겠네.",
+     "if": "yesterday_job_id==cafe and yesterday_weather_id==aurora"
+    },
+    {
+     "_n": 11,
+     "insert": "hint_weather_storm#d2",
+     "if": "weather_id==storm"
+    },
+    {
+     "_n": 12,
+     "insert": "hint_weather_clear#d2",
+     "if": "weather_id==clear"
+    },
+    {
+     "_n": 13,
+     "insert": "hint_weather_fog#d2",
+     "if": "weather_id==foggy"
+    },
+    {
+     "_n": 14,
+     "who": "boss",
+     "face": "기본",
+     "text": "흐리네. 약속대로 반죽 같이 하자.",
+     "if": "weather_id==cloudy and flag:promised_dough"
+    },
+    {
+     "_n": 15,
+     "who": "boss",
+     "face": "기본",
+     "text": "흐리네. 오늘은 뭘 할래?",
+     "if": "weather_id==cloudy and !flag:promised_dough"
+    },
+    {
+     "_n": 16,
+     "who": "boss",
+     "face": "놀람",
+     "text": "오로라 뜬 날이네. 약속한 반죽, 같이 하자.",
+     "if": "weather_id==aurora and flag:promised_dough"
+    },
+    {
+     "_n": 17,
+     "who": "boss",
+     "face": "놀람",
+     "text": "오로라 뜬 날이네. 오늘은 뭘 할래?",
+     "if": "weather_id==aurora and !flag:promised_dough"
+    }
+   ],
+   "choices": [
+    {
+     "text": "노점 돕기 · 예상 {pay.stall}",
+     "if": "stamina>={act.job.stamina} and (weather_id==clear or weather_id==cloudy or weather_id==aurora)",
+     "do": "flag boss_remembered; flag_clear promised_dough; flag weather_hint_seen_today; act job.stall",
+     "next": "after"
+    },
+    {
+     "text": "카페 · 예상 {pay.cafe}",
+     "if": "stamina>={act.job.stamina} and (weather_id==clear or weather_id==cloudy or weather_id==aurora)",
+     "do": "flag boss_remembered; flag_clear promised_dough; flag weather_hint_seen_today; act job.cafe",
+     "next": "after"
+    },
+    {
+     "text": "배달 · 예상 {pay.delivery}",
+     "if": "stamina>={act.job.stamina} and (weather_id==storm or weather_id==foggy)",
+     "do": "flag boss_remembered; flag_clear promised_dough; flag weather_hint_seen_today; act job.delivery",
+     "next": "after"
+    },
+    {
+     "text": "알겠어요",
+     "do": "flag boss_remembered; flag_clear promised_dough; flag weather_hint_seen_today",
+     "next": "hub"
+    }
+   ]
+  },
+  "job_result_cafe": {
+   "_src": "first-version/scenes.md 9-1",
+   "part": "1b",
+   "screen": "place",
+   "place": "",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "last_job==cafe and job_cafe<=1",
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "narration",
+     "text": "에스프레소 기계 앞에서 컵을 날랐다."
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "맑은 날이라 아이스 주문이 줄을 이었다.",
+     "if": "weather_id==clear"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "흐린 날이라 따뜻한 잔이 꾸준히 나갔다.",
+     "if": "weather_id==cloudy"
+    },
+    {
+     "_n": 4,
+     "who": "me",
+     "text": "안개 낀 창가 자리가 오늘따라 인기였다.",
+     "if": "weather_id==foggy"
+    },
+    {
+     "_n": 5,
+     "who": "me",
+     "text": "비바람에 손님이 뜸했다. 가게가 조용했다.",
+     "if": "weather_id==storm"
+    },
+    {
+     "_n": 6,
+     "who": "me",
+     "text": "오로라 구경하던 손님이 커피를 사 갔다.",
+     "if": "weather_id==aurora"
+    },
+    {
+     "_n": 7,
+     "insert": "event_first_money",
+     "if": "job_count==1"
+    },
+    {
+     "_n": 9,
+     "who": "system",
+     "text": "외상 갚음 −{repaid} → 남은 외상 {owed}",
+     "if": "repaid>0 and owed>0"
+    },
+    {
+     "_n": 10,
+     "who": "system",
+     "text": "외상 다 갚음 −{repaid}",
+     "if": "repaid>0 and owed==0"
+    },
+    {
+     "_n": 11,
+     "who": "boss",
+     "face": "웃음",
+     "text": "갚았구먼. 장부 쓸 맛이 나네.",
+     "if": "repaid>0 and !flag:first_repaid",
+     "do": "flag first_repaid"
+    },
+    {
+     "_n": 12,
+     "who": "boss",
+     "face": "웃음",
+     "text": "카페 일도 해 봤구먼. 커피 한 잔 얻어먹을까."
+    }
+   ],
+   "choices": [
+    {
+     "text": "(탭)",
+     "if": "!flag:rent_told and zone==npc_alley",
+     "next": "boss_rent"
+    }
+   ],
+   "end": "like boss +{like.talk}"
+  },
+  "job_result_dock": {
+   "_src": "first-version/scenes.md 9-2",
+   "part": "1b",
+   "screen": "place",
+   "place": "place_citygate",
+   "display": "dialogue",
+   "speakers": [],
+   "when": "last_job==dock and job_dock<=1",
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "narration",
+     "text": "컨테이너 앞에서 상자를 날랐다."
+    },
+    {
+     "_n": 2,
+     "who": "me",
+     "text": "어깨가 뻐근하다. 그래도 한 번에 제일 세다."
+    },
+    {
+     "_n": 4,
+     "who": "system",
+     "text": "외상 갚음 −{repaid} → 남은 외상 {owed}",
+     "if": "repaid>0 and owed>0"
+    },
+    {
+     "_n": 5,
+     "who": "system",
+     "text": "외상 다 갚음 −{repaid}",
+     "if": "repaid>0 and owed==0"
+    },
+    {
+     "_n": 6,
+     "who": "me",
+     "text": "허리가 벌써 걱정이다."
+    }
+   ]
+  },
+  "collapse_outside": {
+   "_src": "first-version/scenes.md 10-1",
+   "part": "1b",
+   "screen": "place",
+   "place": "ev_collapse",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "flag:collapsed_now",
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "narration",
+     "text": "무리하던 다리가 먼저 풀렸다. 눈앞이 하얘졌다.",
+     "if": "collapse_reason==overwork"
+    },
+    {
+     "_n": 2,
+     "who": "narration",
+     "text": "숨이 막히더니 눈앞이 꺼졌다.",
+     "if": "collapse_reason==stress"
+    },
+    {
+     "_n": 3,
+     "who": "narration",
+     "text": "…"
+    },
+    {
+     "_n": 4,
+     "who": "narration",
+     "text": "눈을 뜨니 낯선 평상. 붕어빵 냄새가 났다.",
+     "if": "zone==npc_alley"
+    },
+    {
+     "_n": 5,
+     "who": "boss",
+     "face": "걱정",
+     "text": "몸 아끼면서 해. 쓰러지면 일도 못 해.",
+     "if": "zone==npc_alley and collapse_count==0"
+    },
+    {
+     "_n": 6,
+     "who": "boss",
+     "face": "걱정",
+     "text": "또야? 오늘은 몸부터 챙겨.",
+     "if": "zone==npc_alley and collapse_count>=1"
+    },
+    {
+     "_n": 7,
+     "who": "narration",
+     "text": "눈을 뜨니 낯선 벤치. 지나던 주민이 눕혀 줬다.",
+     "if": "zone!=npc_alley"
+    },
+    {
+     "_n": 8,
+     "who": "me",
+     "text": "다음엔 체력부터 보자.",
+     "if": "zone!=npc_alley"
+    },
+    {
+     "_n": 9,
+     "who": "system",
+     "text": "체력 +{collapse.stamina} · 한 시간은 돈 버는 일을 못 해요"
+    },
+    {
+     "_n": 10,
+     "who": "system",
+     "text": "마음이 먼저 무너졌어요. 쉬는 곳을 찾아봐요.",
+     "if": "collapse_reason==stress"
+    },
+    {
+     "_n": 11,
+     "insert": "event_collapse"
+    }
+   ],
+   "end": "count collapse_count +1; flag_clear collapsed_now"
+  },
+  "event_collapse": {
+   "_src": "first-version/scenes.md 10-2",
+   "part": "1b",
+   "screen": "card",
+   "place": "ev_collapse",
+   "display": "card",
+   "speakers": [
+    "boss"
+   ],
+   "when": "flag:collapsed_now",
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "system",
+     "text": "쓰러짐",
+     "mark": "card_chip"
+    },
+    {
+     "_n": 2,
+     "who": "system",
+     "text": "몸이 먼저 멈췄다",
+     "mark": "card_title"
+    },
+    {
+     "_n": 3,
+     "who": "system",
+     "text": "체력 0 → {stamina}",
+     "mark": "count_up"
+    },
+    {
+     "_n": 4,
+     "who": "boss",
+     "face": "걱정",
+     "text": "몸 아끼면서 해.",
+     "if": "zone==npc_alley"
+    }
+   ]
+  },
+  "home_zero_sleep": {
+   "_src": "first-version/scenes.md 10-3",
+   "part": "1b",
+   "screen": "toast",
+   "place": "room_jjokbang",
+   "display": "toast",
+   "speakers": [],
+   "when": "flag:home_zero",
+   "interval": "-",
+   "lines": [
+    {
+     "_n": 1,
+     "who": "narration",
+     "text": "단칸방에 닿자마자 다리가 풀렸다. 그대로 잠들었다."
+    }
+   ],
+   "end": "flag_clear home_zero"
+  },
+  "event_first_settle": {
+   "_src": "first-version/scenes.md 11-1",
+   "part": "1b",
+   "screen": "card",
+   "place": "ev_ledger",
+   "display": "card",
+   "speakers": [
+    "boss"
+   ],
+   "when": "flag:settle_ready and !flag:first_settled",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "system",
+     "text": "정산",
+     "mark": "card_chip"
+    },
+    {
+     "_n": 2,
+     "who": "system",
+     "text": "첫 정산서가 나왔다",
+     "mark": "card_title"
+    },
+    {
+     "_n": 3,
+     "who": "system",
+     "text": "집세 −{settle.rent}",
+     "mark": "card_row"
+    },
+    {
+     "_n": 4,
+     "who": "system",
+     "text": "통신비 −{settle.phone}",
+     "mark": "card_row"
+    },
+    {
+     "_n": 5,
+     "who": "system",
+     "text": "첫 주라 지낸 날만큼만 냈어요",
+     "mark": "card_row"
+    },
+    {
+     "_n": 6,
+     "who": "system",
+     "text": "통장 {settle.before} → {balance}",
+     "mark": "count_down"
+    },
+    {
+     "_n": 7,
+     "who": "system",
+     "text": "모자란 {owed}은 외상 장부에 적었어요",
+     "if": "owed>0",
+     "mark": "card_row"
+    },
+    {
+     "_n": 8,
+     "who": "system",
+     "text": "신용 점수 {credit} · 이제부터 보여요",
+     "mark": "card_row"
+    },
+    {
+     "_n": 9,
+     "who": "boss",
+     "face": "기본",
+     "text": "버텼구먼. 다음 주도 이래만 가.",
+     "if": "owed==0"
+    },
+    {
+     "_n": 10,
+     "who": "boss",
+     "face": "기본",
+     "text": "모자란 건 달아 뒀어. 이자는 없어.",
+     "if": "owed>0"
+    }
+   ],
+   "choices": [
+    {
+     "text": "확인",
+     "if": "owed==0",
+     "do": "flag first_settled; flag_clear settle_ready",
+     "next": "hub"
+    },
+    {
+     "text": "확인",
+     "if": "owed>0",
+     "do": "flag first_settled; flag_clear settle_ready; flag had_ledger",
+     "next": "hub"
+    }
+   ]
+  },
+  "settle_boss": {
+   "_src": "first-version/scenes.md 11-2",
+   "part": "1b",
+   "screen": "place",
+   "place": "place_npc_alley",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "flag:first_settled and !flag:settle_boss_seen and zone==npc_alley",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "boss",
+     "face": "기본",
+     "text": "왔구먼, {player.name} 씨. 첫 정산했지?"
+    },
+    {
+     "_n": 2,
+     "who": "boss",
+     "face": "기본",
+     "text": "집세는 일주일에 {rent.room}. 월요일마다 빠져."
+    },
+    {
+     "_n": 3,
+     "who": "boss",
+     "face": "기본",
+     "text": "{balance} 남았네. 빈손은 면했구먼.",
+     "if": "owed==0"
+    },
+    {
+     "_n": 4,
+     "who": "boss",
+     "face": "걱정",
+     "text": "빠듯하네. 이번 주도 벌어야겠다.",
+     "if": "owed>0"
+    },
+    {
+     "_n": 5,
+     "who": "boss",
+     "face": "기본",
+     "text": "단칸방에 사는 동안은 모자라면 달아 둘게."
+    }
+   ],
+   "choices": [
+    {
+     "text": "장부가 뭐예요?",
+     "if": "owed>0 and !flag:ledger_seen",
+     "do": "flag settle_boss_seen",
+     "next": "ledger_first"
+    },
+    {
+     "text": "고맙습니다.",
+     "do": "flag settle_boss_seen; flag first_rent_paid; like boss +{like.talk}",
+     "next": "hub"
+    }
+   ]
+  },
+  "ledger_first": {
+   "_src": "first-version/scenes.md 11-3",
+   "part": "1b",
+   "screen": "place",
+   "place": "place_npc_alley",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "owed>0 and !flag:ledger_seen",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "boss",
+     "face": "기본",
+     "text": "장부야. 모자란 돈은 여기 적어."
+    },
+    {
+     "_n": 2,
+     "who": "boss",
+     "face": "기본",
+     "text": "이자는 없어. 신용에도 안 걸려."
+    },
+    {
+     "_n": 3,
+     "who": "system",
+     "text": "버는 돈의 {ledger.share}는 장부부터 갚아요."
+    },
+    {
+     "_n": 4,
+     "who": "boss",
+     "face": "걱정",
+     "text": "다만 방을 옮기면 못 달아 줘. 알지?"
+    },
+    {
+     "_n": 5,
+     "who": "me",
+     "text": "달아 둔다는 말이 이렇게 든든할 줄이야."
+    }
+   ],
+   "end": "flag ledger_seen; like boss +{like.talk}"
+  },
+  "ledger_cleared": {
+   "_src": "first-version/scenes.md 11-4",
+   "part": "1b",
+   "screen": "place",
+   "place": "place_npc_alley",
+   "display": "dialogue",
+   "speakers": [
+    "boss"
+   ],
+   "when": "flag:had_ledger and owed==0 and !flag:ledger_cleared_seen and zone==npc_alley",
+   "interval": "once",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "boss",
+     "face": "웃음",
+     "text": "장부에 줄 그었다. 이제 빈손 아니구먼."
+    },
+    {
+     "_n": 2,
+     "who": "system",
+     "text": "외상 장부 0원"
+    },
+    {
+     "_n": 3,
+     "who": "me",
+     "text": "처음으로 갚을 게 없다."
+    }
+   ],
+   "end": "flag ledger_cleared_seen"
+  },
+  "noti_settle_weekly": {
+   "_src": "first-version/scenes.md 11-5",
+   "part": "1b",
+   "screen": "phone",
+   "place": "",
+   "display": "phone",
+   "speakers": [],
+   "when": "flag:settle_ready and flag:first_settled",
+   "interval": "-",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "system",
+     "text": "이번 주 정산 · 집세 −{settle.rent}, 통신비 −{settle.phone}"
+    },
+    {
+     "_n": 2,
+     "who": "system",
+     "text": "남은 돈 {balance}"
+    },
+    {
+     "_n": 3,
+     "who": "system",
+     "text": "모자란 {owed}은 외상 장부에 적었어요",
+     "if": "owed>0"
+    }
+   ],
+   "end": "flag_clear settle_ready"
+  },
+  "welcome_back": {
+   "_src": "first-version/scenes.md 12-1",
+   "part": "1b",
+   "screen": "phone",
+   "place": "",
+   "display": "phone",
+   "speakers": [],
+   "when": "away_hours>=1",
+   "interval": "-",
+   "daily_limit": 1,
+   "lines": [
+    {
+     "_n": 1,
+     "who": "system",
+     "text": "체력이 {stamina}까지 찼어요."
+    },
+    {
+     "_n": 2,
+     "who": "system",
+     "text": "그동안 정산 {away.settles}번 · −{away.total}",
+     "if": "away_settles>=1"
+    },
+    {
+     "_n": 3,
+     "who": "system",
+     "text": "모자란 돈은 외상 장부에 적었어요.",
+     "if": "away_owed>0"
+    }
+   ]
+  }
+ }
+}

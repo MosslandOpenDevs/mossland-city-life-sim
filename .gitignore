@@ -1,0 +1,9 @@
+# 고도 캐시와 내보내기
+.godot/
+*.import.tmp
+/rewrite/export/
+/first-build/export/
+/first-build/test-output/
+# 파이썬 찌꺼기
+__pycache__/
+*.pyc

@@ -1,0 +1,60 @@
+{
+  "_note": "공개 상태 문장 거르기(02_아침장면과_도시신호.md 3번). 낱말 목록은 금융 감수가 관리한다. 걸리면 그 문장은 보이지 않고 대본 문장으로 바뀐다. 짧은 낱말(예: 금, 사라)은 다른 말 속에서도 걸려 조금 넓게 거른다.",
+  "latin_allow": [
+    "AI",
+    "NPC"
+  ],
+  "asset_names": [
+    "비트코인",
+    "이더리움",
+    "코인",
+    "코스피",
+    "코스닥",
+    "나스닥",
+    "S&P",
+    "다우",
+    "금값",
+    "금 시세",
+    "주가",
+    "주식",
+    "달러",
+    "환율"
+  ],
+  "value_regex": "[0-9]+(\\.[0-9]+)?\\s*(%|원|달러|배|포인트)",
+  "banned_words": [
+    "사라",
+    "사세요",
+    "팔라",
+    "파세요",
+    "목표가",
+    "확실",
+    "몇 배",
+    "지금 아니면",
+    "무조건",
+    "대박"
+  ],
+  "source_names": {
+    "Signal Tower": "시그널 타워",
+    "NPC Alley": "NPC 골목",
+    "City Gate": "시티 게이트",
+    "Agora Hall": "아고라 홀",
+    "Engine Room": "엔진 룸",
+    "Bridge Gate": "브릿지 게이트",
+    "Archive Museum": "아카이브 박물관"
+  },
+  "source_unknown": "도시 신문",
+  "market_assets": {
+    "btc": "비트코인 (KRW)",
+    "kospi": "코스피"
+  },
+  "hot_issue_split": "—",
+  "district_names": {
+    "city-gate": "시티 게이트",
+    "npc-alley": "NPC 골목",
+    "signal-tower": "시그널 타워",
+    "agora-hall": "아고라 홀",
+    "engine-room": "엔진 룸",
+    "bridge-gate": "브릿지 게이트",
+    "archive-museum": "아카이브 박물관"
+  }
+}

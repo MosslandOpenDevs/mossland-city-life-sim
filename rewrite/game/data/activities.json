@@ -1,0 +1,151 @@
+{
+ "_about": "생활 행동(2026-12-21 단순화). place가 home이면 지금 거처, here면 지금 있는 곳, places가 있으면 그 장소들에서만. 돈은 원, 한 번에 한 끼 즉시 결제. opens: career(2편 직장이 열릴 때 보임), p6(6편 인연). kind: sleep, rest, meal, study, exercise, hobby, walk.",
+ "home_grid": [
+  "sleep",
+  "rest",
+  "home_rice",
+  "study",
+  "exercise",
+  "hobby"
+ ],
+ "bench_grid": [
+  "sleep",
+  "rest",
+  "free_meal",
+  "study",
+  "exercise",
+  "hobby"
+ ],
+ "list": [
+  {
+   "id": "sleep",
+   "label": "잠",
+   "kind": "sleep",
+   "place": "home",
+   "src": "GAME_DESIGN 2026-12-21 단순화 A1·A3: rules.json sleep",
+   "trial": true
+  },
+  {
+   "id": "rest",
+   "label": "쉬기",
+   "kind": "rest",
+   "place": "home",
+   "src": "GAME_DESIGN 2026-12-21 단순화 A1·A3: rules.json rest",
+   "trial": true
+  },
+  {
+   "id": "home_rice",
+   "label": "집밥",
+   "kind": "meal",
+   "place": "home",
+   "not_bench": true,
+   "minutes": 30,
+   "per_unit": 3000,
+   "full": 50,
+   "src": "GAME_DESIGN 단순화 식사 3종(집밥 3,000원·30분·포만 +50, 지한은 살림꾼 0.8배 2,400원)",
+   "trial": true
+  },
+  {
+   "id": "eat_out",
+   "label": "사 먹기",
+   "kind": "meal",
+   "place": "here",
+   "places": [
+    "moonlight",
+    "market_food",
+    "cafe"
+   ],
+   "minutes": 10,
+   "per_unit": 5000,
+   "full": 50,
+   "src": "GAME_DESIGN 단순화 식사 3종(사 먹기 달빛편의점·시장식당·골목 카페 5,000원·10분·포만 +50)",
+   "trial": true
+  },
+  {
+   "id": "free_meal",
+   "label": "무료 급식",
+   "short": "무료 급식",
+   "kind": "meal",
+   "place": "park",
+   "minutes": 90,
+   "per_unit": 0,
+   "units": 1,
+   "full": 50,
+   "src": "GAME_DESIGN 단순화 식사 3종(중앙공원 0원·90분·포만 +50)",
+   "trial": true
+  },
+  {
+   "id": "study",
+   "label": "공부",
+   "kind": "study",
+   "place": "home",
+   "minutes": 120,
+   "hp": -10,
+   "grow": {
+    "지력": 0.5
+   },
+   "grow_flat": {"화술": 1, "경제": 1},
+   "src": "GAME_DESIGN 03·07 능력(2026-12-21 무료 공부 120분·소모 10·지력 +0.5, 시험값) · grow_flat은 1~3편 테스트 위임 결정(공부에 화술·경제 각 +1, 특성 배율 없음, 시험값)",
+   "trial": true,
+   "opens": "career"
+  },
+  {
+   "id": "exercise",
+   "label": "운동",
+   "kind": "exercise",
+   "place": "home",
+   "minutes": 60,
+   "hp": -10,
+   "happy": 2,
+   "grow": {
+    "체력": 0.5
+   },
+   "src": "GAME_DESIGN 03·07 능력(2026-12-21 운동 60분·소모 10·근력(저장 키 체력) +0.5·행복 +2, 시험값)",
+   "trial": true,
+   "opens": "career"
+  },
+  {
+   "id": "hobby",
+   "label": "취미",
+   "button": "취미 즐기기",
+   "kind": "hobby",
+   "place": "home",
+   "minutes": 60,
+   "hp": -2,
+   "happy": 10,
+   "src": "GAME_DESIGN 03·07 능력(2026-12-21 취미 60분·소모 2·감성·화술 각 +0.5·행복 +10, 시험값)",
+   "trial": true,
+   "grow": {
+    "감성": 0.5,
+    "화술": 0.5
+   },
+   "opens": "p6"
+  },
+  {
+   "id": "library_study",
+   "label": "무료 자습",
+   "kind": "study",
+   "place": "library",
+   "minutes": 120,
+   "hp": -10,
+   "grow": {
+    "지력": 0.5
+   },
+   "grow_flat": {"화술": 1, "경제": 1},
+   "src": "GAME_DESIGN 03·07 능력(무료 공부와 같은 2시간 지력 +0.5, 시험값) · grow_flat은 공부와 같게(1~3편 테스트 위임 결정)",
+   "trial": true,
+   "opens": "career"
+  },
+  {
+   "id": "look",
+   "label": "둘러보기",
+   "kind": "walk",
+   "place": "here",
+   "minutes": 30,
+   "happy": 3,
+   "src": "3단계 04(랜드마크 이야기만으로 방문을 마칠 수 있다)",
+   "trial": true,
+   "note": "수치는 기획에 없음, 임시"
+  }
+ ]
+}

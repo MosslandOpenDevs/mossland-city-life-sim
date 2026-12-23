@@ -1,0 +1,98 @@
+{
+  "_source": "16_큰줄기_첫판.md 8-2(일), 8-1(행동 표: 알바 체력 −20, 배고픔 +10, 스트레스 +3, 상하차 −30/+15/+5).",
+  "_note": "알바 한 번 수입 = base x 날씨 배수 x 계절 배수(스트레스 70 이상이면 x0.9), round_to 단위 반올림. district는 일하는 구역(any면 어디서나, 일자리 앱). stage가 지금 판보다 뒤면 안 보인다. 아이디는 원고 last_job 값과 같다(stall, delivery, conv, cafe, dock). 1가 알바 3종은 원고(first-version/scenes.md 3번)대로 노점 돕기·배달·편의점. 상하차(dock)는 첫 판에서 뺌(stage never, 16번 v1.1 5번 브릿지 게이트 물류센터 뺌). boss_pick_swap: 사장님 권유 선택지에 base와 alt가 함께 보이면 seasons에는 alt만, 그 밖에는 base만 남긴다(원고 8-5 \"여름에는 노점 돕기 대신 카페\"). 이름은 카드에 쓰는 \"무엇\"만 2~5글자(2026-12-15 홈 UI 회의 이름 규칙). 2026-12-16 기획 18번 v1(경제 검증): 상하차는 엔진 룸 부두 상하차장, 7만 · 체력 30 · 배고픔 +15 · 스트레스 +9(열 때 엔진 룸 거리 정한 뒤 다시 검증).",
+  "round_to": 1000,
+  "jobs": {
+    "stall": {
+      "name": "노점 돕기",
+      "district": "npc_alley",
+      "stage": "1a",
+      "base": 40000,
+      "weather": {
+        "clear": 1.1,
+        "cloudy": 1.0,
+        "foggy": 0.7,
+        "storm": 0.5,
+        "aurora": 1.3
+      },
+      "season": {
+        "winter": 1.3,
+        "summer": 0.75
+      },
+      "energy": 20,
+      "hunger": 10,
+      "stress": 3
+    },
+    "cafe": {
+      "name": "카페",
+      "district": "npc_alley",
+      "stage": "1b",
+      "base": 36000,
+      "weather": {
+        "clear": 1.1,
+        "cloudy": 1.0,
+        "foggy": 1.0,
+        "storm": 0.8,
+        "aurora": 1.3
+      },
+      "season": {},
+      "energy": 20,
+      "hunger": 10,
+      "stress": 3
+    },
+    "conv": {
+      "name": "편의점",
+      "district": "city_gate",
+      "stage": "1a",
+      "base": 40000,
+      "weather": {},
+      "season": {},
+      "energy": 20,
+      "hunger": 10,
+      "stress": 3
+    },
+    "delivery": {
+      "name": "배달",
+      "district": "any",
+      "stage": "1a",
+      "base": 40000,
+      "weather": {
+        "clear": 0.7,
+        "cloudy": 1.0,
+        "foggy": 1.4,
+        "storm": 1.6,
+        "aurora": 0.9
+      },
+      "season": {},
+      "accident": {
+        "weather": "storm",
+        "chance": 0.05,
+        "pay_factor": 0.5,
+        "energy": 10
+      },
+      "energy": 20,
+      "hunger": 10,
+      "stress": 3
+    },
+    "dock": {
+      "name": "상하차",
+      "district": "engine_room",
+      "stage": "never",
+      "base": 70000,
+      "weather": {},
+      "season": {},
+      "energy": 30,
+      "hunger": 15,
+      "stress": 9
+    }
+  },
+  "boss_pick_swap": [
+    {
+      "base": "stall",
+      "alt": "cafe",
+      "seasons": [
+        "summer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "_source": "16_큰줄기_첫판.md 5-1(구역과 장소), 17_화면_첫판.md 4번(가운데 장면: 장소 그림 + 주민 전신)·7번(그림 자리).",
+  "_note": "구역마다 그림(art), 그림을 자를 세로 기준(focus_y, 0 위 ~ 1 아래), 서 있는 주민(resident, speakers.json 아이디, resident_after 플래그가 있으면 그 뒤부터), 대표 장소(spots), 이곳에서 할 수 있는 것(actions). 행동 아이디: job.<알바>, food.<메뉴>, sleep. 배달은 어느 구역에서나. needs_flag면 그 플래그가 켜져야 보인다. stage가 지금 판보다 뒤인 구역은 지도에서 흐리게(이름만). 엔진 룸·아카이브 박물관은 stage never. 구역 아이디는 원고 zone 값과 같다(npc_alley, city_gate, signal_tower, agora, bridge_gate). 홈 다시 짜기(2026-12-15 홈 UI 회의): map_pos는 지도 판의 자리(0~1, 가로·세로), map_links는 지도에 그을 길. 지금 판에 안 열린 구역은 이름 없이 그림 그대로. resident_job은 주민 머리 위 금빛 말풍선(그 주민의 대표 일, 누르면 그 일 세부). map_art: 지도 판 바탕 그림 이름(art 칸의 키, 그림 지도 1나). 비면 점과 선. 그림을 넣으면 구역 자리(map_pos, 0~1)를 그림에 맞춘다. 판 안쪽은 폭 약 656, 높이 620(720 기준). 그림 지도(2026-12-15): map_art가 있으면 구역 자리는 map_zones 파일(그림 담당이 그림과 같이 고치는 0~1 좌표)을 먼저 쓰고, 없는 구역만 map_pos. 지도는 위 띠와 아래 바 사이를 세로로 채우고 좌우는 넘쳐 끌 수 있다(2026-12-16). 구역의 map_label_dy: 이름표를 중심에서 아래로 몇 픽셀(화면 픽셀, 기본 56, 음수면 위). 넓은 세계(2026-12-16, 제작노트 \"세계는 큰 돔 속 서울만 한 도시\"): map_art는 세로로 긴 세계 지도 한 장, map_zones 파일의 zones는 7구역, areas는 이름 없는 동네(누름 칸만, 누르면 자물쇠가 잠깐 + \"아직 길이 없어요\"). 안 열린 곳에 덮개는 얹지 않는다(그림 그대로, 디렉터 2026-12-16). map_scale: 지도 그림을 화면에 그리는 배율(720 폭 기준, 0.6이면 그림 폭이 화면 폭의 약 1.8배). 상하좌우로 끌고 처음엔 지금 있는 곳을 가운데로. map_clouds: 지도 위를 흐르는 구름 그림(art 키, 투명, 파일이 없으면 구름 없음). 지도 세로 330마다 하나(한 화면에 1~3개 보임, 70~85% 불투명, 그림자는 검게 30~40%)가 한 방향으로 곧게, 화면 폭을 40~90초에 지남, 그림자는 오른쪽 아래로 비킨 자리. 2026-12-16 동네 지도(기획 18번): town_map(동네 지도 그림 키)이 있는 구역은 [지도]를 누르면 동네 지도가 먼저. places = 장소 목록: id, name, kind, stage(이 판 이후면 닫힘), entry(동 사이 이동하면 서는 곳), 장소 자리는 places.json에 적지 않고 그림 담당 assets/art/map/town_spots.json 하나만 읽는다(2026-12-16, 옮겨 적은 값이 옛 그림 기준으로 남아 어긋났음), art(장소 장면 그림, 없으면 구역 art), actions(행동 아이디만, 값은 jobs·food가 원본), needs_flag(그 플래그가 켜져야 열림), resident, hours_note(시트의 흐린 한 줄), teaser(닫혔을 때 한 줄). 할 것이 없는 장소는 열린 단계여도 닫힘으로 보인다(되지 않는 곳을 열린 척하지 않음). arrive_first: 사장님을 만나기 전 그 동에 오면 서는 곳(첫 5분 흐름). [일]·[밥]·[쉬기] 판은 지금처럼 구역 actions 전체, 고르면 그 행동이 있는 장소로 옮겨 가서 한다.",
+  "order": [
+    "npc_alley",
+    "city_gate",
+    "signal_tower",
+    "agora",
+    "bridge_gate",
+    "engine_room",
+    "archive"
+  ],
+  "districts": {
+    "npc_alley": {
+      "name": "NPC 골목",
+      "stage": "1a",
+      "art": "place_npc_alley",
+      "focus_y": 0.62,
+      "resident": "boss",
+      "spot": "붕어빵 노점",
+      "spots": [
+        "붕어빵 노점과 지하 단칸방",
+        "국밥집",
+        "분식집",
+        "카페"
+      ],
+      "actions": [
+        {
+          "id": "job.stall"
+        },
+        {
+          "id": "job.delivery"
+        },
+        {
+          "id": "job.cafe",
+          "needs_flag": "day1_roomed"
+        },
+        {
+          "id": "food.bread3"
+        },
+        {
+          "id": "food.gukbap",
+          "needs_flag": "day1_roomed"
+        },
+        {
+          "id": "food.bunsik",
+          "needs_flag": "day1_roomed"
+        },
+        {
+          "id": "sleep",
+          "needs_flag": "day1_roomed"
+        }
+      ],
+      "resident_after": "met_boss",
+      "map_pos": [
+        0.18,
+        0.66
+      ],
+      "resident_job": "job.stall",
+      "town_map": "town_npc_alley",
+      "places": [
+        {
+          "id": "bungeoppang_stall",
+          "name": "붕어빵 노점",
+          "kind": "노점",
+          "stage": "1a",
+          "actions": [
+            {
+              "id": "job.stall"
+            },
+            {
+              "id": "food.bread3"
+            }
+          ],
+          "resident": "boss",
+          "hours_note": "늘. 폭풍엔 손님이 뚝",
+          "art": "place_npc_alley"
+        },
+        {
+          "id": "basement_room",
+          "name": "지하 단칸방",
+          "kind": "집",
+          "stage": "1a",
+          "actions": [
+            {
+              "id": "sleep",
+              "needs_flag": "day1_roomed"
+            }
+          ],
+          "needs_flag": "day1_roomed",
+          "art": "room_jjokbang",
+          "teaser": "사장님께 방을 받으면 열려요"
+        },
+        {
+          "id": "gukbap",
+          "name": "시장 국밥집",
+          "kind": "밥집",
+          "stage": "1a",
+          "actions": [
+            {
+              "id": "food.gukbap",
+              "needs_flag": "day1_roomed"
+            }
+          ],
+          "needs_flag": "day1_roomed",
+          "art": "place_gukbap",
+          "hours_note": "24시",
+          "teaser": "동네에 자리 잡으면 열려요"
+        },
+        {
+          "id": "bunsik",
+          "name": "시장 분식집",
+          "kind": "밥집",
+          "stage": "1a",
+          "actions": [
+            {
+              "id": "food.bunsik",
+              "needs_flag": "day1_roomed"
+            }
+          ],
+          "needs_flag": "day1_roomed",
+          "teaser": "동네에 자리 잡으면 열려요"
+        },
+        {
+          "id": "delivery_wait",
+          "name": "배달 대기소",
+          "kind": "일터",
+          "stage": "1a",
+          "actions": [
+            {
+              "id": "job.delivery"
+            }
+          ],
+          "hours_note": "궂은 날 콜이 몰림"
+        },
+        {
+          "id": "alley_cafe",
+          "name": "골목 카페",
+          "art": "place_alley_cafe",
+          "kind": "일터",
+          "stage": "1b",
+          "actions": [
+            {
+              "id": "job.cafe",
+              "needs_flag": "day1_roomed"
+            }
+          ],
+          "needs_flag": "day1_roomed",
+          "teaser": "동네에 자리 잡으면 열려요"
+        },
+        {
+          "id": "bus_stop",
+          "name": "버스정류장",
+          "kind": "정류장",
+          "stage": "1a",
+          "entry": true,
+          "hours_note": "다른 동네로 가는 곳"
+        },
+        {
+          "id": "notice_board",
+          "name": "동네 게시판",
+          "kind": "구경",
+          "stage": "1b",
+          "teaser": "동네 소식을 붙이는 곳. 곧 열어요"
+        },
+        {
+          "id": "market_corner",
+          "name": "시장 모퉁이",
+          "kind": "노점 자리",
+          "stage": "3a",
+          "teaser": "내 노점을 펼 자리"
+        },
+        {
+          "id": "empty_shop",
+          "name": "골목 상가 빈 점포",
+          "kind": "가게 자리",
+          "stage": "3b",
+          "teaser": "작은 가게를 열 수 있는 자리"
+        },
+        {
+          "id": "pharmacy",
+          "name": "골목 약국",
+          "kind": "약국",
+          "stage": "4",
+          "teaser": "몸이 아플 때 상담받는 곳"
+        },
+        {
+          "id": "oneroom_hill",
+          "name": "언덕 원룸촌",
+          "kind": "집",
+          "stage": "4",
+          "teaser": "원룸으로 옮겨 사는 곳",
+          "art": "room_oneroom"
+        },
+        {
+          "id": "side_dish_shop",
+          "name": "시장 반찬가게",
+          "kind": "가게",
+          "stage": "later",
+          "teaser": "집밥 재료를 사는 곳"
+        },
+        {
+          "id": "rooftop_deck",
+          "name": "옥상 평상",
+          "kind": "모임",
+          "stage": "later",
+          "teaser": "동네 사람들이 모이는 곳"
+        }
+      ],
+      "arrive_first": "bungeoppang_stall"
+    },
+    "city_gate": {
+      "name": "시티 게이트",
+      "stage": "1a",
+      "art": "place_citygate",
+      "focus_y": 0.55,
+      "resident": "",
+      "spot": "중앙역 앞",
+      "spots": [
+        "중앙역 앞",
+        "편의점",
+        "부동산 사무소",
+        "찜질방"
+      ],
+      "actions": [
+        {
+          "id": "job.conv"
+        },
+        {
+          "id": "job.delivery"
+        },
+        {
+          "id": "food.dosirak"
+        }
+      ],
+      "map_pos": [
+        0.5,
+        0.5
+      ],
+      "town_map": "town_city_gate",
+      "places": [
+        {
+          "id": "station_square",
+          "name": "중앙역 광장",
+          "kind": "역",
+          "stage": "1a",
+          "entry": true,
+          "hours_note": "다른 동네로 가는 곳",
+          "art": "place_citygate"
+        },
+        {
+          "id": "convenience",
+          "name": "역 앞 편의점",
+          "kind": "일터·밥집",
+          "stage": "1a",
+          "actions": [
+            {
+              "id": "job.conv"
+            },
+            {
+              "id": "food.dosirak"
+            }
+          ],
+          "hours_note": "24시",
+          "art": "place_convenience"
+        },
+        {
+          "id": "bike_queue",
+          "name": "오토바이 대기줄",
+          "kind": "일터",
+          "stage": "1a",
+          "actions": [
+            {
+              "id": "job.delivery"
+            }
+          ]
+        },
+        {
+          "id": "info_board",
+          "name": "역 안내 전광판",
+          "kind": "구경",
+          "stage": "1b",
+          "teaser": "오늘 도시 소식이 뜨는 곳. 곧 열어요"
+        },
+        {
+          "id": "jjimjil",
+          "name": "역 뒤 찜질방",
+          "kind": "쉼",
+          "stage": "1b",
+          "hours_note": "24시",
+          "teaser": "집 밖에서 쉬는 곳. 곧 열어요"
+        },
+        {
+          "id": "bank",
+          "name": "은행 지점",
+          "kind": "은행",
+          "stage": "1b",
+          "resident": "bank",
+          "art": "place_bank",
+          "teaser": "통장과 외상 장부를 보는 곳. 곧 열어요"
+        },
+        {
+          "id": "realty",
+          "name": "부동산 사무소",
+          "kind": "부동산",
+          "stage": "3b",
+          "teaser": "집과 가게를 구하는 곳"
+        },
+        {
+          "id": "station_stall",
+          "name": "역 앞 노점 자리",
+          "kind": "노점 자리",
+          "stage": "3a",
+          "teaser": "내 노점을 펼 자리"
+        },
+        {
+          "id": "underground_mall",
+          "name": "지하상가 옷가게",
+          "kind": "가게",
+          "stage": "later",
+          "teaser": "옷과 꾸미기"
+        },
+        {
+          "id": "bookstore",
+          "name": "역 앞 서점",
+          "kind": "가게",
+          "stage": "later",
+          "teaser": "개념 카드를 모으는 곳"
+        },
+        {
+          "id": "sundae_alley",
+          "name": "역 뒤 순대 골목",
+          "kind": "밥집",
+          "stage": "later",
+          "hours_note": "새벽까지",
+          "teaser": "순대국 골목"
+        },
+        {
+          "id": "shuttle_ticket",
+          "name": "우주항 셔틀 매표소",
+          "kind": "이동",
+          "stage": "later",
+          "teaser": "여행을 떠나는 곳"
+        }
+      ]
+    },
+    "signal_tower": {
+      "name": "시그널 타워",
+      "stage": "1b",
+      "art": "place_signal_tower",
+      "focus_y": 0.5,
+      "resident": "alpha",
+      "spot": "전광판 앞",
+      "spots": [
+        "콜로니 물류 회사",
+        "전광판",
+        "직장인 백반집",
+        "고깃집"
+      ],
+      "actions": [
+        {
+          "id": "job.delivery"
+        },
+        {
+          "id": "food.baekban"
+        },
+        {
+          "id": "food.gogi"
+        }
+      ],
+      "map_pos": [
+        0.58,
+        0.12
+      ]
+    },
+    "agora": {
+      "name": "아고라 홀",
+      "stage": "1b",
+      "art": "place_agora",
+      "focus_y": 0.5,
+      "resident": "",
+      "spot": "광장",
+      "spots": [
+        "콜로니 중앙병원",
+        "광장 공원",
+        "칼국수 노포"
+      ],
+      "actions": [
+        {
+          "id": "job.delivery"
+        },
+        {
+          "id": "food.kalguksu"
+        }
+      ],
+      "map_pos": [
+        0.16,
+        0.26
+      ]
+    },
+    "bridge_gate": {
+      "name": "브릿지 게이트",
+      "stage": "1b",
+      "art": "place_bridge_gate",
+      "focus_y": 0.5,
+      "resident": "",
+      "spot": "강변",
+      "spots": [
+        "강변 아파트 단지",
+        "차반장 중고차",
+        "브런치 카페"
+      ],
+      "actions": [
+        {
+          "id": "job.delivery"
+        },
+        {
+          "id": "food.brunch"
+        }
+      ],
+      "map_pos": [
+        0.84,
+        0.7
+      ]
+    },
+    "engine_room": {
+      "name": "엔진 룸",
+      "stage": "never",
+      "art": "",
+      "spots": [],
+      "map_pos": [
+        0.88,
+        0.24
+      ]
+    },
+    "archive": {
+      "name": "아카이브 박물관",
+      "stage": "never",
+      "art": "",
+      "spots": [],
+      "map_pos": [
+        0.5,
+        0.92
+      ]
+    }
+  },
+  "art": {
+    "place_npc_alley": "res://assets/art/places/place_npc_alley.webp",
+    "place_citygate": "res://assets/art/places/place_citygate.webp",
+    "place_signal_tower": "res://assets/art/places/place_signal_tower.webp",
+    "place_hospital": "res://assets/art/places/place_hospital.webp",
+    "place_bank": "res://assets/art/places/place_bank.webp",
+    "place_convenience": "res://assets/art/places/place_convenience.webp",
+    "place_gukbap": "res://assets/art/places/place_gukbap.webp",
+    "place_alley_cafe": "res://assets/art/places/place_alley_cafe.webp",
+    "room_jjokbang": "res://assets/art/places/room_jjokbang.webp",
+    "room_oneroom": "res://assets/art/places/room_oneroom.webp",
+    "room_apartment": "res://assets/art/places/room_apartment.webp",
+    "intro_night": "res://assets/art/intro/intro_night.webp",
+    "title_bg": "res://assets/art/intro/title_bg.webp",
+    "bg_city_gate": "res://assets/art/places/place_citygate.webp",
+    "bg_room_window": "res://assets/art/places/room_jjokbang.webp",
+    "bg_signal_tower": "res://assets/art/places/place_signal_tower.webp",
+    "ev_first_pay": "res://assets/art/events/ev_first_pay.webp",
+    "ev_collapse": "res://assets/art/events/ev_collapse.webp",
+    "ev_ledger": "res://assets/art/events/ev_ledger.webp",
+    "ev_big_win": "res://assets/art/events/ev_big_win.webp",
+    "ev_big_loss": "res://assets/art/events/ev_big_loss.webp",
+    "ev_hospital_bed": "res://assets/art/events/ev_hospital_bed.webp",
+    "ev_moving": "res://assets/art/events/ev_moving.webp",
+    "ev_rebirth": "res://assets/art/events/ev_rebirth.webp",
+    "ev_shop_closed": "res://assets/art/events/ev_shop_closed.webp",
+    "ev_stall_open": "res://assets/art/events/ev_stall_open.webp",
+    "map_world": "res://assets/art/map/world_map.webp",
+    "place_agora": "res://assets/art/places/place_agora.webp",
+    "place_bridge_gate": "res://assets/art/places/place_bridge_gate.webp",
+    "map_cloud_1": "res://assets/art/map/cloud_1.png",
+    "map_cloud_2": "res://assets/art/map/cloud_2.png",
+    "map_cloud_3": "res://assets/art/map/cloud_3.png",
+    "town_npc_alley": "res://assets/art/map/town_npc_alley.webp",
+    "town_city_gate": "res://assets/art/map/town_city_gate.webp"
+  },
+  "rooms": {
+    "jjokbang": {
+      "name": "지하 단칸방",
+      "art": "room_jjokbang",
+      "district": "npc_alley"
+    }
+  },
+  "map_links": [
+    [
+      "npc_alley",
+      "city_gate"
+    ],
+    [
+      "city_gate",
+      "signal_tower"
+    ],
+    [
+      "agora",
+      "npc_alley"
+    ],
+    [
+      "agora",
+      "signal_tower"
+    ],
+    [
+      "city_gate",
+      "bridge_gate"
+    ],
+    [
+      "signal_tower",
+      "engine_room"
+    ],
+    [
+      "npc_alley",
+      "archive"
+    ]
+  ],
+  "map_art": "map_world",
+  "map_zones": "res://assets/art/map/world_zones.json",
+  "map_scale": 0.6,
+  "map_clouds": [
+    "map_cloud_1",
+    "map_cloud_2",
+    "map_cloud_3"
+  ]
+}

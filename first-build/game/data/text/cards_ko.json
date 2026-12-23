@@ -1,0 +1,30 @@
+{
+  "_note": "사건 카드는 원고(design/script/first-version/scenes.md, display card 장면)가 낸다. 여기는 원고 장면이 아직 없는 판(1가의 쓰러짐)에 쓰는 개발용 대체 카드만 둔다. 줄 모양은 card 장면과 같다(mark: card_chip, card_title, card_row, count_up).",
+  "cards": {
+    "collapse": {
+      "art": "ev_collapse",
+      "lines": [
+        {
+          "who": "system",
+          "mark": "card_chip",
+          "text": "쓰러짐"
+        },
+        {
+          "who": "system",
+          "mark": "card_title",
+          "text": "눈앞이 하얘졌다"
+        },
+        {
+          "who": "system",
+          "mark": "card_row",
+          "text": "체력 +{collapse.stamina} · {collapse.hours}시간 쉬어야 해요"
+        },
+        {
+          "who": "boss",
+          "face": "걱정",
+          "text": "무리하지 마. 몸이 재산이야."
+        }
+      ]
+    }
+  }
+}

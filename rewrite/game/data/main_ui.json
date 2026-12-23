@@ -1,0 +1,107 @@
+{
+ "_about": "메인 B 화면 글(띠·목표·행동칸·탭). 2026-12-21 단순화 SCREEN_PLAN 12. 수치 없음, 문구만.",
+ "src": "SCREEN_PLAN 04·05·08·10·11·12",
+ "stat_names": {
+  "hp": "체력",
+  "full": "포만",
+  "happy": "행복"
+ },
+ "warn": {
+  "full": "! 배가 고파",
+  "hp": "! 몸이 무거워"
+ },
+ "last_day": "무료 숙소는 오늘이 마지막이야.",
+ "expired": "무료 숙소가 끝났다. 거처가 중앙공원 벤치로 바뀌었다.",
+ "collapse": "쓰러졌다 · {시각} {장소}에서 깸",
+ "collapse_record": "체력이 바닥나 쓰러졌어. {날} {시각} {장소}에서 깼어.",
+ "ambient": {
+  "lodging": "창가에 아직 못 푼 상자가 둘 있다.",
+  "park": "벤치 옆으로 잎이 떨어진다.",
+  "_": "{장소}"
+ },
+ "cash_widest": "99만 9,999원",
+ "goal_left": "첫 방까지 {n}만 원",
+ "goal_done": "첫 방 마련 완료",
+ "goal_ready": "첫 방 계약 가능",
+ "goal_next": {"job": "첫 정규직", "rejoin": "정규직 재입사", "promote": "첫 승진 · 직군 경력 {현재}/{필요}시간", "promote_ready": "첫 승진 가능", "settle": "다음 정산까지 부족 {n}", "settle_ready": "다음 정산 준비 완료", "settle_days": "다음 정산까지 {d}일", "src": "GAME_DESIGN B1 첫 계약 뒤 목표(DECISIONS 2026-12-21 1~3편 테스트 위임 6)"},
+ "money3": {"loan_stamp": "대출 승인", "paid_stamp": "완납", "house_pop": "새 집 열쇠", "car_pop": "내 차 {차}", "src": "3편 보상 반응 글(기획에 문구 없음, 임시)", "trial": true},
+ "collapse_block": "{시각}부터",
+ "stamps": {"hire": "입사", "first_reg_pay": "첫 월급", "src": "SCREEN_PLAN 1~3편 테스트 30(입사와 첫 정규 급여는 각각 최초 한 번 무대 도장, 문구는 개발 임시)", "trial": true},
+ "collapse_stage": "체력 0\n쓰러졌어",
+ "collapse_warn": "끝나면 쓰러져",
+ "hunger": {"now": "배고픔", "travel": "이동 중 배고파져", "wait": "기다리면 배고파져", "work": "근무 중 배고파져", "src": "SCREEN_PLAN 1~3편 테스트 18"},
+ "goal_days": "{d}일 남음",
+ "goal_bench": "벤치 생활",
+ "cell": {
+  "sleep": "잠 {h}시간",
+  "rest": "쉬기 {h}시간",
+  "idle": "시간 보내기",
+  "idle_sub": "{h}시간 · 포만 감소",
+  "wake": "{t} 기상",
+  "wake_bonus": "행복 보너스 +{n}",
+  "home": "집으로",
+  "bench": "벤치로",
+  "work": "근무",
+  "work_sub": "일감 보기",
+  "free": "무료"
+ },
+ "confirm": {
+  "cancel": "취소",
+  "go": "계속"
+ },
+ "helper_title": "{who}",
+ "helper_close": "닫기",
+ "src_note": "SCREEN_PLAN 04 '창가에 아직 못 푼 상자가 둘 있다' 외 ambient·warn 문구는 개발 임시(trial)",
+ "trial": true,
+ "layout": {
+  "_about": "메인 B 간격(720 설계 폭, 휴대폰 pt는 약 0.52배). 8 단위 격자. 좌우 여백 하나(24)로 상단·장소 이름·띠·목표·행동칸 글 시작선을 맞춘다. 무대는 남는 높이를 모두 갖고, 그림은 1:1 정사각을 가운데 둔다(밖은 장면 색으로 잇는다). 누를 곳은 88(44pt) 이상",
+  "src": "2026-12-21 UI 간격 검토(디자이너), notes/ui-review.md",
+  "trial": true,
+  "margin": 24,
+  "top_h": 152,
+  "top_btn": 88,
+  "top_gap": 16,
+  "band_h": 88,
+  "goal_pad_top": 16,
+  "goal_gap": 8,
+  "act_top": 24,
+  "act_bottom": 24,
+  "cell_h": 136,
+  "cell_gap": 16,
+  "cell_pad": 12,
+  "cell_font": [34, 30],
+  "place_pad": 16,
+  "plate_alpha": 0.85
+ },
+ "lock": {
+  "hint": {
+   "money": "첫 방을 계약하면 열려",
+   "people": "단골이 생기면 열려"
+  },
+  "hint_sec": 1.8,
+  "src": "design/DECISIONS.md 잠긴 탭 표시(사용자 확정 2026-12-21). 문구는 확정, 띄우는 시간은 개발 추천",
+  "trial": true
+ },
+ "tabs": [
+  [
+   "now",
+   "지금"
+  ],
+  [
+   "map",
+   "지도"
+  ],
+  [
+   "work",
+   "일"
+  ],
+  [
+   "money",
+   "돈"
+  ],
+  [
+   "people",
+   "사람"
+  ]
+ ]
+}

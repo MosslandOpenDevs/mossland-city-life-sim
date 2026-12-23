@@ -1,0 +1,83 @@
+{
+  "_source": "16_큰줄기_첫판.md 8-4(밥·쉼). 밥은 체력이 들지 않는다(8-1 '밥·휴대폰·잠·진료 0').",
+  "_note": "price 원, hunger는 내려가는 양, stress는 내려가는 양(덤). bonus_daily면 덤은 하루 한 번. credit이면 돈이 모자랄 때 외상(첫날 사장님이 방을 내준 뒤로는 어디 살든 누구나. 2026-12-15 경제 검증 1번: 단칸방을 떠난 뒤 돈 0·배고픔 90에 멈추는 판을 막음). tag는 원고 last_meal 값(bread, gukbap). 그 밖의 메뉴는 아이디 그대로. 밥 끝 장면은 last_meal로 고른다(meal_done_bread, meal_done_gukbap, 2026-12-16). 이름은 \"무엇\"만 2~5글자, 수량은 qty(카드 둘째 줄에 값과 함께, 2026-12-15 홈 UI 회의). 2026-12-16 기획 18번 v1: gisa는 엔진 룸 기사식당 제육 백반 1만 · 배고픔 −40(1천 원당 4.00, 도시락과 같게). 엔진 룸을 열 때까지 stage never.",
+  "menus": {
+    "bread3": {
+      "name": "붕어빵",
+      "district": "npc_alley",
+      "stage": "1a",
+      "price": 3000,
+      "hunger": 10,
+      "stress": 0,
+      "credit": true,
+      "tag": "bread",
+      "qty": "3개"
+    },
+    "gukbap": {
+      "name": "국밥",
+      "district": "npc_alley",
+      "stage": "1a",
+      "price": 10000,
+      "hunger": 35,
+      "stress": 0,
+      "tag": "gukbap"
+    },
+    "bunsik": {
+      "name": "분식",
+      "district": "npc_alley",
+      "stage": "1a",
+      "price": 6000,
+      "hunger": 25,
+      "stress": 0
+    },
+    "dosirak": {
+      "name": "도시락",
+      "district": "city_gate",
+      "stage": "1a",
+      "price": 5000,
+      "hunger": 20,
+      "stress": 0
+    },
+    "baekban": {
+      "name": "백반",
+      "district": "signal_tower",
+      "stage": "1b",
+      "price": 12000,
+      "hunger": 35,
+      "stress": 0
+    },
+    "gogi": {
+      "name": "고깃집",
+      "district": "signal_tower",
+      "stage": "1b",
+      "price": 30000,
+      "hunger": 45,
+      "stress": 10,
+      "bonus_daily": true
+    },
+    "kalguksu": {
+      "name": "칼국수",
+      "district": "agora",
+      "stage": "1b",
+      "price": 15000,
+      "hunger": 35,
+      "stress": 5
+    },
+    "brunch": {
+      "name": "브런치",
+      "district": "bridge_gate",
+      "stage": "1b",
+      "price": 20000,
+      "hunger": 25,
+      "stress": 8
+    },
+    "gisa": {
+      "name": "제육 백반",
+      "district": "engine_room",
+      "stage": "never",
+      "price": 10000,
+      "hunger": 40,
+      "stress": 0
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "_about": "장소·일터·상태를 코드 도형 그림으로 보일 때 쓰는 짝. icon은 ui/parts/icon_shapes.gd의 그림 이름, tone은 테마의 그림 색 이름.",
+  "src": "사용자 지시 2026-12-21(하는 일이 보이게) · notes/design-mockup-proposals.md 3-4절(장소 9곳·거처·상태 그림 모양)",
+  "trial": true,
+  "place": {
+    "lodging": {
+      "icon": "bed",
+      "tone": "lodging"
+    },
+    "city_gate": {
+      "icon": "gate",
+      "tone": "civic"
+    },
+    "moonlight": {
+      "icon": "moon",
+      "tone": "night"
+    },
+    "park": {
+      "icon": "bench",
+      "tone": "bench"
+    },
+    "office_park": {
+      "icon": "monitor",
+      "tone": "office"
+    },
+    "market": {
+      "icon": "box",
+      "tone": "market"
+    },
+    "market_food": {
+      "icon": "bowl",
+      "tone": "kitchen"
+    },
+    "cafe": {
+      "icon": "cup",
+      "tone": "cafe"
+    },
+    "bookstore": {
+      "icon": "book",
+      "tone": "book"
+    },
+    "plaza": {
+      "icon": "flag",
+      "tone": "stage"
+    },
+    "library": {
+      "icon": "book",
+      "tone": "civic"
+    },
+    "beach": {
+      "icon": "wave",
+      "tone": "dock"
+    },
+    "agora": {
+      "icon": "gate",
+      "tone": "civic"
+    },
+    "warehouse": {
+      "icon": "boxes",
+      "tone": "warehouse"
+    },
+    "dock": {
+      "icon": "anchor",
+      "tone": "dock"
+    },
+    "engine_room": {
+      "icon": "gear",
+      "tone": "civic"
+    },
+    "archive": {
+      "icon": "gate",
+      "tone": "book"
+    },
+    "signal": {
+      "icon": "tower",
+      "tone": "office"
+    },
+    "home": {
+      "icon": "house",
+      "tone": "home"
+    }
+  },
+  "stat": {
+    "hp": {
+      "icon": "bolt",
+      "tone": "hp"
+    },
+    "full": {
+      "icon": "bowl",
+      "tone": "full"
+    },
+    "happy": {
+      "icon": "smile",
+      "tone": "happy"
+    },
+    "cash": {
+      "icon": "bill",
+      "tone": "money"
+    },
+    "time": {
+      "icon": "clock",
+      "tone": "time"
+    }
+  },
+  "kind": {
+    "_about": "진행 화면 머리 그림(근무가 아닌 행동)",
+    "sleep": "bed",
+    "nap": "bed",
+    "bench_sleep": "bed",
+    "lodging_rest": "bed",
+    "rest": "bed",
+    "meal": "bowl",
+    "grocery": "box",
+    "study": "book",
+    "exercise": "heart",
+    "hobby": "star",
+    "walk": "tree",
+    "move": "pin",
+    "wait": "clock"
+  }
+}

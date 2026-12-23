@@ -1,0 +1,176 @@
+{
+ "_about": "게임 공통 규칙 수치. 돈은 원, 시간은 분. src는 codex 문서 칸, trial은 시험값.",
+ "start": {
+  "clock_min": 360,
+  "hp": 100,
+  "hp_max": 100,
+  "full": 50,
+  "full_max": 100,
+  "happy": 70,
+  "happy_max": 100,
+  "src": "SCREEN_PLAN 04 메인(06:00, 체력 100, 포만감 50, 행복도 70), 4단계 03·07 일정 가정",
+  "trial": true
+ },
+ "age": {
+  "start": 20,
+  "end": 80,
+  "days_per_year": 30,
+  "src": "4단계 01 인생 길이 1차 기준",
+  "trial": true
+ },
+ "free_lodging_days": {
+  "value": 30,
+  "src": "합의한 기본 규칙(무료 숙소 30일)"
+ },
+ "settle_every_days": {
+  "value": 30,
+  "src": "DECISIONS 주거비 납부 주기 D"
+ },
+ "full_decay_per_hour": {
+  "value": 3.0,
+  "src": "4단계 03·07(12시간마다 36 소모)",
+  "trial": true
+ },
+ "sleep": {
+  "hours": 8,
+  "hp": 40.0,
+  "gap_hours": 14,
+  "gap_hours_house": 10,
+  "gap_src": "DECISIONS 2026-12-21 후속 결정 3건: 계약 집(현재 거처가 house:)만 기상 후 10시간, 무료 숙소·벤치는 14시간 [시험값]",
+  "src": "GAME_DESIGN 2026-12-21 단순화 A1·A3(잠 8시간 +40, 기상 후 14시간, 기록 없으면 즉시 허용) · DECISIONS 단순화 후 균형(a0c3310: 벤치 잠 10시간, 기상 기준 40, 하한 35)",
+  "trial": true,
+  "note": "숙소·집은 +40 x 수면 특성 x 집 보정. 벤치는 bench_hours시간 자고, 현재 체력과 max(bench_floor, bench_hp x 수면 특성) 중 큰 값으로 깨고 행복 bench_happy.",
+  "bench_hp": 40.0,
+  "bench_floor": 35.0,
+  "bench_happy": -5.0,
+  "bench_hours": 10,
+  "house_bonus": 15.0,
+  "house_bonus_src": "DECISIONS 2026-12-21 1~3편 테스트 위임(계약 집에서 잠을 마치면 기존 보정 후 체력 +15, 상한 100, 시험값)"
+ },
+ "home_work": {
+  "hp_mult": 0.65,
+  "src": "GAME_DESIGN 03·07(2026-12-21 05 주거 재검증: 거처가 계약 주택(house:*)이면 특성 적용 후 근무 체력 소모에 0.65를 곱한다. 이동·급여·성장 그대로, 무료 숙소·벤치 제외)",
+  "trial": true,
+  "note": "반올림 없음(체력은 실수로 들고 화면에서만 정수로 보인다). 미리보기와 실행이 WorkCalc.hp_cost 하나를 쓴다."
+ },
+ "grade_mult": {
+  "1": 1.0,
+  "2": 1.1,
+  "3": 1.2,
+  "4": 1.3,
+  "5": 1.4,
+  "special": 1.1,
+  "src": "3단계 05 집을 고르는 기준(등급·특화 효과)",
+  "trial": true,
+  "note": "배율은 기획에 없음, 임시"
+ },
+ "work_gain": {
+  "first_shifts": 10,
+  "rate_first": 0.06,
+  "rate_after": 0.03,
+  "src": "4단계 2차 호텔 진로 시험 조건(시간당 화술 0.06, 10회 뒤 0.03)",
+  "trial": true
+ },
+ "travel": {
+  "same_place": 0,
+  "same_zone": 15,
+  "edges": [
+   [
+    "ondeul",
+    "park",
+    15
+   ],
+   [
+    "park",
+    "moajang",
+    30
+   ],
+   [
+    "ondeul",
+    "moajang",
+    45
+   ],
+   [
+    "park",
+    "hangyeol",
+    45
+   ],
+   [
+    "moajang",
+    "hangyeol",
+    45
+   ],
+   [
+    "hangyeol",
+    "dongteul",
+    45
+   ],
+   [
+    "mulbi",
+    "moajang",
+    45
+   ],
+   [
+    "solje",
+    "ondeul",
+    45
+   ],
+   [
+    "solje",
+    "moajang",
+    45
+   ],
+   [
+    "moajang",
+    "byeol",
+    45
+   ],
+   [
+    "hangyeol",
+    "geumbit",
+    45
+   ],
+   [
+    "byeol",
+    "geumbit",
+    45
+   ]
+  ],
+  "src": "경제 B 확정(인접 지구 도보 편도 45분, 공원-시장 30분), 3단계 04 이동과 사건(연결) · GAME_DESIGN 단순화 A2",
+  "note": "같은 지구 15분, 숙소-공원 15분, 공원-시장 30분, 인접 지구 45분. 전 구간 0원·체력 0(GAME_DESIGN 단순화 A2). 구간 선택·승차료 없음"
+ },
+ "rest": {
+  "minutes": 60,
+  "home_hp": 5.0,
+  "bench_hp": 3.0,
+  "cap": 30.0,
+  "src": "GAME_DESIGN 단순화 A1·A3(쉬기 1시간: 숙소·집 +5, 벤치 +3, 회복 상한 30, 무료. 기상 기준을 바꾸지 않는다) · DECISIONS 균형(a0c3310: 체력 30 이상이어도 잠 간격 중에는 회복 0으로 1시간씩 쉰다)",
+  "trial": true,
+  "zero_in_gap": true
+ },
+ "collapse": {
+  "wake_hour": 6,
+  "hp": 30.0,
+  "src": "GAME_DESIGN 단순화 A2 · DECISIONS 균형(a0c3310: 다음 날 06시 체력 30, 행복 -10, 기상 후 4시간(10시 전) 근무 시작 금지, 현금 손실 없음)",
+  "trial": true,
+  "happy": -10.0,
+  "no_work_hours": 4,
+  "work_floor": -5.0,
+  "work_floor_src": "DECISIONS 2026-12-21 1~3편 테스트 위임 2(근무만 보정 후 잔량 -5 이상까지 허용, -5~0은 끝나면 0으로 고정해 쓰러짐, 시험값)"
+ },
+ "work_event": {
+  "normal": 80,
+  "praise": 10,
+  "rush": 10,
+  "praise_happy": 1.0,
+  "rush_happy": -1.0,
+  "src": "GAME_DESIGN 단순화 B4(첫 유급 근무 고정, 이후 완료 순번과 인생 시드로 한 번 추첨, 80/10/10, 행복 +1/-1)",
+  "trial": true
+ },
+ "first_room": {
+  "target": 1800000,
+  "low": 30,
+  "src": "GAME_DESIGN 단순화 B1(첫 방까지 n만 원 = max(0, 1,800,000 - 현금) / 10,000, 막대 = 현금/180만 원). low는 체력·포만 경고 기준(SCREEN_PLAN 12 30 이하)",
+  "trial": true
+ }
+}

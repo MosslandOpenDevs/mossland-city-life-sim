@@ -1,0 +1,24 @@
+{
+  "_source": "16_큰줄기_첫판.md 4번(몸 막대 3개), 8-1(몸과 행동). 2026-12-15 메인: 집으로 가는 이동은 체력이 모자라도 되고, 쓰러짐은 무리해서 일할 때와 스트레스 100에만.",
+  "_note": "체력·배고픔·스트레스는 0~100. 체력은 현실 시간으로 찬다(regen_per_hour). 배고픔·스트레스는 행동과 잠으로만 바뀐다. 잠잘 때 병 기운 선(sick_on_sleep) 스트레스 75·88(2026-12-15 경제 검증 기획/회의록/2026-12-15_첫판검증_경제.md 6번).",
+  "energy_max": 100,
+  "regen_per_hour": 4,
+  "sleep": {
+    "jjokbang": {"energy": 35, "stress": -10},
+    "oneroom": {"energy": 45, "stress": -15},
+    "apartment": {"energy": 55, "stress": -20}
+  },
+  "sleep_hunger": 10,
+  "sleep_cooldown_hours": 8,
+  "high_stress": 70,
+  "high_stress_sleep_factor": 0.6,
+  "high_stress_pay_factor": 0.9,
+  "hungry": 70,
+  "hungry_stress": 2,
+  "starving": 90,
+  "collapse": {"energy": 10, "stress": 10, "sick": 1, "block_hours": 1, "stress100_to": 80, "stress100_sick": 2},
+  "sick_on_sleep": {"high": 75, "high_add": 1, "very_high": 88, "very_high_add": 2, "low": 40, "low_sub": 1, "self_heal_max": 5},
+  "low_energy_hint": 20,
+  "hint_hungry": 60,
+  "hint_sleep_energy": 40
+}

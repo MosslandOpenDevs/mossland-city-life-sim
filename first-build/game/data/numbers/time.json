@@ -1,0 +1,12 @@
+{
+  "_source": "16_큰줄기_첫판.md 3번(시간 규칙): 한국 시간 현실 시계 하나, 하루 경계 오전 5시, 월급날 금요일 05시, 정산일 월요일 05시.",
+  "_note": "공개 상태 generatedAt과 기기 시계 차이가 trust_device_within_sec보다 크면 공개 상태 시각을 믿는다. weekday는 0=일요일.",
+  "tz_offset_hours": 9,
+  "day_boundary_hour": 5,
+  "settle_weekday": 1,
+  "payday_weekday": 5,
+  "season_by_month": ["winter", "winter", "spring", "spring", "spring", "summer", "summer", "summer", "fall", "fall", "fall", "winter"],
+  "trust_device_within_sec": 300,
+  "ui_refresh_sec": 1,
+  "save_every_sec": 20
+}

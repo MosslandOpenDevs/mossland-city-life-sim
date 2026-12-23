@@ -1,0 +1,14 @@
+{
+  "_note": "공개 상태를 못 읽고 저장된 값도 없을 때 쓰는 기본값(공개 상태와 같은 모양).",
+  "schemaVersion": 1,
+  "generatedAt": "",
+  "timeOfDay": "day",
+  "state": {
+    "weather": "cloudy",
+    "mood": "",
+    "hotIssue": "",
+    "metrics": {}
+  },
+  "newspaper": [],
+  "districts": []
+}

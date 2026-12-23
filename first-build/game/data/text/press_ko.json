@@ -1,0 +1,281 @@
+{
+ "_note": "자동 생성(tools/press_convert.py). 원본 design/script/first-version/press-texts.md를 고치고 다시 돌린다.",
+ "text": {
+  "info": {
+   "town": {
+    "npc_alley": "붕어빵 냄새와 국밥 김이 섞이는 사는 동네예요. 여기서 시작해요.",
+    "city_gate": "도시에 처음 닿는 역 앞이에요. 사람이 가장 많이 지나가요.",
+    "signal_tower": "전광판이 쉬지 않는 높은 건물 동네예요. 도시 소식이 모여요.",
+    "agora": "광장을 병원과 노포가 둘러싼 동네예요. 숨 돌리기 좋아요.",
+    "bridge_gate": "강변 단지와 중고차가 줄 선 길목이에요. 다리 건너 바람이 불어요."
+   },
+   "place": {
+    "bungeoppang_stall": "김 나는 틀 앞에 사장님이 서 있어요. 일도 밥도 여기서 해요.",
+    "basement_room": "가게 밑 계단 아래 단칸방이에요. 창으로 지나가는 발만 보여요.",
+    "gukbap": "뚝배기 김이 끊기지 않는 국밥집이에요. 늘 열려 있어요.",
+    "bunsik": "떡볶이 냄비가 늘 끓는 분식집이에요. 가볍게 배를 채워요.",
+    "delivery_wait": "헬멧과 가방이 줄 서 있는 곳이에요. 궂은 날 콜이 몰려요.",
+    "alley_cafe": "커피 향이 나는 골목 모퉁이예요. 컵 닦는 손이 늘 모자라요.",
+    "bus_stop": "다른 동네로 가는 버스가 서요. 탈 때는 탈것 값이 들어요.",
+    "notice_board": "동네 소식이 붙는 게시판이에요. 종이가 한 장씩 늘어요.",
+    "station_square": "도시로 들어오는 첫 문이에요. 돔 하늘과 지구가 보여요.",
+    "convenience": "삑 소리가 쉴 새 없는 24시 가게예요. 일도 도시락도 있어요.",
+    "bike_queue": "오토바이가 시동을 걸고 기다리는 줄이에요. 배달 콜을 받아요.",
+    "info_board": "오늘 도시 소식이 흘러가는 전광판이에요. 고개만 들면 읽혀요.",
+    "jjimjil": "뜨끈한 바닥에서 눈을 붙이는 곳이에요. 집 밖에서도 쉴 수 있어요.",
+    "bank": "통장과 외상 장부를 펴 보는 창구예요. 급할 것 없이 물어봐요."
+   },
+   "job": {
+    "stall": "반죽 돌리고 봉투 싸기예요. 손님 줄이 곧 일이에요.",
+    "cafe": "주문 받고 컵 닦기예요. 날씨를 덜 타는 일이에요.",
+    "conv": "계산대를 지키고 진열대를 채워요. 날씨와 상관없이 늘 같아요.",
+    "delivery": "골목을 달려 음식을 날라요. 궂은 날 콜이 몰려요.",
+    "dock": "상자를 올리고 내려요. 힘든 만큼 몸이 먼저 알아요."
+   },
+   "food": {
+    "bread3": "팥 든 붕어빵 세 개예요. 출출할 때 가볍게 먹어요.",
+    "gukbap": "뜨끈한 국물에 밥 한 그릇이에요. 속이 든든해져요.",
+    "bunsik": "떡볶이에 튀김이에요. 가볍게 배를 채워요.",
+    "dosirak": "편의점 도시락이에요. 급할 때 가장 빨라요.",
+    "baekban": "직장인들이 줄 서는 정식 한 상이에요.",
+    "gogi": "불판 앞에 둘러앉는 한 상이에요. 먹고 나면 마음이 풀려요.",
+    "kalguksu": "면을 바로 뽑는 노포 칼국수예요. 속이 따뜻해져요.",
+    "brunch": "강변에서 먹는 브런치 한 접시예요. 조금 느긋해져요.",
+    "gisa": "제육에 반찬이 가득한 기사식당 백반이에요."
+   }
+  },
+  "ui": {
+   "card": {
+    "wallet_title": "통장 {balance}",
+    "wallet_note": "게임 속 가상의 돈이에요",
+    "today_in": "오늘 들어온 돈",
+    "today_out": "오늘 나간 돈",
+    "recent": "최근 기록",
+    "debt_note": "이자 없음 · 사장님이 달아 둔 돈",
+    "debt_rule": "돈이 들어오면 {repay_pct}씩(최소 {repay_min}) 먼저 갚아요",
+    "debt_credit": "신용에는 영향이 없어요",
+    "settle_when": "매주 월요일 오전 5시에 정산해요",
+    "settle_first": "첫 주라 이사 온 날부터 일할로 셈해요",
+    "settle_ok": "지금 통장으로 낼 수 있어요",
+    "settle_short": "모자람 {short}",
+    "settle_short_note": "모자라면 사장님 외상 장부에 적어 둬요",
+    "settle_credit": "다 내면 신용이 올라가요",
+    "today_note": "하루는 오전 5시에 바뀌어요",
+    "person_job": "하는 일",
+    "person_first_met": "처음 만난 날",
+    "person_together": "같이 한 일",
+    "person_debt": "외상 장부",
+    "person_now": "요즘 한마디",
+    "person_none": "같이 한 일이 아직 없어요",
+    "visit_count": "이 집에 온 날",
+    "visit_nth": "{n}번째",
+    "visit_none": "아직 안 먹어 봤어요",
+    "walk_cost": "걸으면 {cost}",
+    "walk_free": "공짜",
+    "bonus_none": "덤 없음",
+    "bonus_daily": "하루 한 번",
+    "here_free": "여기 · 공짜",
+    "sleep_ready": "지금 잘 수 있어요",
+    "sleep_wait": "{t} 뒤에 잘 수 있어요",
+    "sleep_tired": "지쳐서 회복이 줄어요",
+    "collapse_warn": "하면 쓰러져요",
+    "storm_accident": "폭풍엔 가끔 사고가 나서 일당이 줄어요",
+    "by_weather": "날씨마다 일당이 달라요",
+    "weather_from": "오늘 날씨는 도시 신호에서 받았어요",
+    "weather_default": "기본 날씨예요 · 도시 신호를 못 받았어요",
+    "weather_none": "영향 없음",
+    "news_source": "출처 · city.moss.land 공개 상태",
+    "news_default": "도시 신호를 못 받아 소식이 없어요 · 받으면 채워져요",
+    "signal_late": "신호가 늦어요 · 마지막으로 받은 때 {h}시간 전",
+    "here_now": "지금 여기",
+    "see_on_map": "동네 지도에서 보기",
+    "go_there": "그곳으로 가기",
+    "talk": "말 걸기"
+   },
+   "journal_empty": "아직 오늘 한 일이 없어요",
+   "collapse_confirm": "한 번 더 누르면 쓰러져요",
+   "result": {
+    "debt_part": "그중 {repaid}은 외상을 갚았어요",
+    "tired_pay": "지쳐서 일당이 줄었어요",
+    "hunger_note": "배고픔이 높으면 행동마다 스트레스가 붙어요",
+    "stress_note": "스트레스가 높으면 일당과 잠 회복이 줄어요",
+    "full_in": "체력이 가득 차려면 {t} 걸려요",
+    "collapse_energy": "체력이 0이 되어 쓰러졌고, 쓰러진 뒤 {n}이 돌아와요",
+    "tap_hint": "줄을 누르면 까닭이 보여요"
+   },
+   "phone_news": "새 소식 {n}",
+   "next_sleep": "다음 잠까지 {t}",
+   "next_sleep_ready": "지금 잘 수 있어요"
+  }
+ },
+ "barks": {
+  "boss": [
+   {
+    "face": "기본",
+    "text": "날 추우면 손님이 두 배야.",
+    "if": "",
+    "prio": 1,
+    "mark": ""
+   },
+   {
+    "face": "걱정",
+    "text": "바람 불면 틀이 식어. 오늘은 배달이 낫겠다.",
+    "if": "weather_id==storm",
+    "prio": 2,
+    "mark": ""
+   },
+   {
+    "face": "걱정",
+    "text": "얼굴이 하얘. 일단 자고 와. 틀은 내가 지킬게.",
+    "if": "stamina<=30",
+    "prio": 3,
+    "mark": ""
+   },
+   {
+    "face": "기본",
+    "text": "배에서 소리 나네. 한 봉지 먹고 해.",
+    "if": "hunger>=70",
+    "prio": 3,
+    "mark": ""
+   },
+   {
+    "face": "웃음",
+    "text": "장부는 서두르지 마. 이자 없으니까.",
+    "if": "owed>0",
+    "prio": 2,
+    "mark": ""
+   }
+  ],
+  "alpha": [
+   {
+    "face": "기본",
+    "text": "알파 리포터입니다. 오늘 도시 분위기부터 전해 드립니다.",
+    "if": "",
+    "prio": 1,
+    "mark": ""
+   },
+   {
+    "face": "기본",
+    "text": "타워 앞은 바람이 강합니다. 그래도 방송은 계속합니다.",
+    "if": "weather_id==storm",
+    "prio": 2,
+    "mark": ""
+   },
+   {
+    "face": "걱정",
+    "text": "표정이 굳으셨네요. 속보보다 쉬는 게 먼저입니다.",
+    "if": "stress>=70",
+    "prio": 3,
+    "mark": ""
+   }
+  ],
+  "omg": [
+   {
+    "face": "웃음",
+    "text": "내 말은 걸러서 들어. 난 이해관계 있는 사람이니까.",
+    "if": "",
+    "prio": 1,
+    "mark": "interest"
+   },
+   {
+    "face": "놀람",
+    "text": "오로라 뜬 날은 화면이 알아서 예뻐. 난 가만히 있어도 돼.",
+    "if": "weather_id==aurora",
+    "prio": 2,
+    "mark": "interest"
+   },
+   {
+    "face": "기본",
+    "text": "스트레스? 난 방송하면 풀려. 너는 자는 게 낫겠다.",
+    "if": "stress>=70",
+    "prio": 3,
+    "mark": "interest"
+   }
+  ],
+  "bank": [
+   {
+    "face": "기본",
+    "text": "통장도 장부도 여기서 펴 볼 수 있어요. 급할 것 없어요.",
+    "if": "",
+    "prio": 1,
+    "mark": ""
+   },
+   {
+    "face": "기본",
+    "text": "외상은 이자가 없어요. 돈이 들어올 때 먼저 빠질 뿐이에요.",
+    "if": "owed>0",
+    "prio": 2,
+    "mark": ""
+   },
+   {
+    "face": "걱정",
+    "text": "창구 앞에서 졸지 마세요. 의자는 앉으라고 있는 거예요.",
+    "if": "stamina<=30",
+    "prio": 3,
+    "mark": ""
+   }
+  ],
+  "doctor": [
+   {
+    "face": "기본",
+    "text": "병원은 아플 때 오는 곳이에요. 안 아프면 그게 제일이죠.",
+    "if": "",
+    "prio": 1,
+    "mark": ""
+   },
+   {
+    "face": "걱정",
+    "text": "스트레스가 쌓이면 몸이 먼저 말해요. 잠부터 주무세요.",
+    "if": "stress>=70",
+    "prio": 3,
+    "mark": ""
+   },
+   {
+    "face": "걱정",
+    "text": "다리가 풀려 보여요. 앉아서 물 한 잔 드세요.",
+    "if": "stamina<=30",
+    "prio": 3,
+    "mark": ""
+   }
+  ],
+  "interviewer": [
+   {
+    "face": "기본",
+    "text": "사원증 하나에 사연이 하나씩이에요. 천천히 들어요.",
+    "if": "",
+    "prio": 1,
+    "mark": ""
+   },
+   {
+    "face": "기본",
+    "text": "폭풍 속에 오셨네요. 이력서가 젖지 않았길 바라요.",
+    "if": "weather_id==storm",
+    "prio": 2,
+    "mark": ""
+   },
+   {
+    "face": "걱정",
+    "text": "아침은 거르지 마세요. 배고프면 말이 꼬여요.",
+    "if": "hunger>=70",
+    "prio": 3,
+    "mark": ""
+   }
+  ]
+ },
+ "hint": [
+  {
+   "who": "boss",
+   "face": "웃음",
+   "text": "숫자든 뭐든 눌러 봐. 다 알려 줄 테니.",
+   "if": "job_count>=1 and !flag:press_hint_seen and zone==npc_alley",
+   "do": "flag press_hint_seen"
+  },
+  {
+   "who": "boss",
+   "face": "웃음",
+   "text": "(문자) 숫자든 뭐든 눌러 봐. 다 알려 줄 테니.",
+   "if": "job_count>=1 and !flag:press_hint_seen and zone!=npc_alley",
+   "do": "flag press_hint_seen"
+  }
+ ]
+}

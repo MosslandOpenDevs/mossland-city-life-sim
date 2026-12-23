@@ -1,0 +1,94 @@
+{
+  "_about": "시안 C1 · 흑연과 호박. C(등불 수첩)의 배치·구조(상자를 줄이고 선과 글로 나눔)에 흑연 회색 + 호박색 등불 하나. 다른 변형으로 바꿀 때는 color·tone 값만 바꾼다(이 파일 하나).",
+  "src": "notes/design-mockup-proposals.md 9장 C1 색표·9-1 공통, 6절(C 구조), 3절(공통 규칙), 3-4절(장소 색). 사용자 결정 2026-12-21: C 구조 + C1 흑연과 호박. band·disabled·bar_empty는 개발이 맞춘 값. 2026-12-21 UI 검토: 연한 단추(soft)는 금색 대신 밝은 회색 테두리 + 글자색(금색은 주 단추 하나와 보상만, notes/ui-review.md)",
+  "trial": true,
+  "id": "c",
+  "name": "흑연과 호박(C1)",
+  "logo": "stamp",
+  "color": {
+    "bg": "161616",
+    "card": "1f1f1f",
+    "raised": "292929",
+    "head_bg": "1f1f1f",
+    "head_text": "ece9e4",
+    "text": "ece9e4",
+    "sub": "a6a39e",
+    "accent": "e6b566",
+    "on_accent": "241a08",
+    "accent_soft": "292929",
+    "soft_text": "ece9e4",
+    "soft_border": "a6a39e",
+    "warn": "ff8a72",
+    "line": "363636",
+    "border": "6e6c69",
+    "bar_empty": "333333",
+    "band": "1a1a1a",
+    "nav_text": "ece9e4",
+    "disabled_bg": "1c1c1c",
+    "disabled_border": "363636",
+    "dim": "00000099",
+    "ink": "161616",
+    "secondary": "a6a39e",
+    "money": "e6b566",
+    "bar": "cfccc7"
+  },
+  "shape": {
+    "_about": "둥글기는 두 가지(단추 12, 카드·창 24). 카드는 테두리 없이 바탕 밝기 차이와 구분선으로 나눈다. 막대는 C만 8로 가늘게(디자이너 6절)",
+    "radius": 12,
+    "card_radius": 24,
+    "sheet_radius": 24,
+    "border": 2,
+    "card_border": 0,
+    "title_embolden": 0.6,
+    "press_shift": -0.08,
+    "bar_height": 8,
+    "result_stripe": 6
+  },
+  "style": {
+    "_about": "person ring: 보조 글자색 테두리 3px + 글자색 머리 글자, 일터 동료는 테두리만 일터 색(9-1·3-4). place bare: 칩 없이 그림만. icon line: 선 그림",
+    "person": "ring",
+    "place": "bare",
+    "icon": "line"
+  },
+  "tone": {
+    "_about": "그림 색. 장소는 디자이너 3-4절 장소 색(9장 C1 '장소 아이콘 = 장소 색'), 집만 주색. 상태·기다리기 그림은 보조 글자색(9-1)",
+    "cafe": "e0a872",
+    "market": "e8c46a",
+    "office": "8fb8e8",
+    "dock": "6fc3d8",
+    "book": "c9a0e8",
+    "stage": "f09ab8",
+    "kitchen": "f08a6a",
+    "warehouse": "c8b08a",
+    "night": "f2d670",
+    "lodging": "b7c3da",
+    "bench": "a9a9a0",
+    "home": "e6b566",
+    "park": "a6a39e",
+    "civic": "a6a39e",
+    "people": "a6a39e",
+    "hp": "a6a39e",
+    "full": "a6a39e",
+    "happy": "a6a39e",
+    "money": "e6b566",
+    "time": "a6a39e",
+    "rise": "ec8f9e",
+    "fall": "7fb0e8",
+    "_rise_fall": "4편 증권 오름(장미색)·내림(파랑). 한국식 빨강 오름·파랑 내림을 따르되 경고색(warn, 산호색)과 겹치지 않게 분홍 쪽으로 옮겼다. 늘 ▲·▼와 +·- 부호를 같이 쓴다. Claude 임시"
+  },
+  "motion": {
+    "_about": "C는 느리고 부드럽다(디자이너 6절 주스 표). ui_motion.json 값 위에 덮어쓴다",
+    "press": {
+      "scale": 0.98,
+      "down_sec": 0.06,
+      "up_sec": 0.14
+    },
+    "float_text": {
+      "sec": 1.1,
+      "rise_px": 40
+    },
+    "count": {
+      "money_sec": 0.8
+    }
+  }
+}

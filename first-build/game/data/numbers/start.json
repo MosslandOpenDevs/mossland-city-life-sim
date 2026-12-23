@@ -1,0 +1,25 @@
+{
+  "_source": "16_큰줄기_첫판.md 2-2(이름·나이), 8-1(시작 배고픔 30, 스트레스 20, 체력 100). 첫 판 1가: 2026-12-15 메인 지시(이름 '이주민', 나이 25를 미리 채움).",
+  "_note": "처음 시작 값. 돈 단위는 게임 속 가상의 원. stage는 지금 판(1a = 1단계 가, 1b = 1단계 나, 2 = 투자 ...). 데이터의 stage가 이보다 뒤면 화면에 나오지 않는다. 2026-12-15 1나: 지금 판 1b(나머지 3구역, 주간 정산, 외상 장부, 맛집·일자리 앱, 아침 알림, 돌아왔을 때). today_auto: 이 판부터 새 날 첫 접속에 오늘 카드를 한 번 저절로 연다(빈 글자면 끔).",
+  "stage": "1b",
+  "today_auto": "1b",
+  "stage_order": [
+    "1a",
+    "1b",
+    "2",
+    "3",
+    "4"
+  ],
+  "money": 0,
+  "energy": 100,
+  "hunger": 30,
+  "stress": 20,
+  "start_district": "city_gate",
+  "home_district": "npc_alley",
+  "home_room": "jjokbang",
+  "name_default": "이주민",
+  "name_max": 8,
+  "age_default": 25,
+  "age_min": 20,
+  "age_max": 39
+}

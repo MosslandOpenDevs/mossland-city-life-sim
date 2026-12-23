@@ -1,0 +1,164 @@
+{
+ "_note": "개발용 '날짜 넘기기'가 쓰는 녹화 신호. 0번은 실제 기록(design/research/city-state-log.jsonl 2026-12-15 13시). 1~3번은 날씨·시장 갈래를 시험하려고 만든 가짜(_fake: true)이며 게임 출시본에서는 쓰지 않는다. 날짜 넘기기 n번째 날은 states[n % 개수].",
+ "states": [
+  {
+   "generatedAt": "2026-12-15T04:39:29.204Z",
+   "timeOfDay": "day",
+   "state": {
+    "weather": "foggy",
+    "mood": "오늘은 한 박자 늦게, 신중하게 흐릅니다.",
+    "hotIssue": "시그널 타워 — 이더리움 ↓ −0.51%",
+    "metrics": {
+     "attention": 100,
+     "risk": 72,
+     "trust": 37,
+     "liquidity": 86,
+     "conflict": 19,
+     "culture": 79,
+     "governanceLoad": 66,
+     "realitySync": 20
+    }
+   },
+   "newspaper": [
+    {
+     "title": "이더리움 ↓ −0.51%",
+     "source": "Signal Tower",
+     "tone": "neutral"
+    },
+    {
+     "title": "비트코인 (KRW) ↓ −0.50%",
+     "source": "Signal Tower",
+     "tone": "neutral"
+    },
+    {
+     "title": "비트코인 ↓ −0.39%",
+     "source": "Signal Tower",
+     "tone": "neutral"
+    }
+   ]
+  },
+  {
+   "_fake": true,
+   "generatedAt": "2026-12-16T00:05:00.000Z",
+   "timeOfDay": "morning",
+   "state": {
+    "weather": "clear",
+    "mood": "맑은 아침, 골목마다 굽는 냄새가 번집니다.",
+    "hotIssue": "시그널 타워 — 비트코인 ↓ −1.2%",
+    "metrics": {}
+   },
+   "newspaper": [
+    {
+     "title": "비트코인 ↓ −1.1%",
+     "source": "Signal Tower",
+     "tone": "neutral"
+    },
+    {
+     "title": "비트코인 (KRW) ↓ −1.2%",
+     "source": "Signal Tower",
+     "tone": "neutral"
+    },
+    {
+     "title": "코스피 ↑ +0.4%",
+     "source": "Signal Tower",
+     "tone": "neutral"
+    }
+   ],
+   "districts": [
+    {
+     "id": "city-gate",
+     "activity": 1,
+     "mossLevel": 0.25,
+     "headline": "비트코인 ↓ −1.1%"
+    },
+    {
+     "id": "npc-alley",
+     "activity": 1,
+     "mossLevel": 0.25,
+     "headline": "NPC 골목에 겨울 장터가 열렸습니다"
+    },
+    {
+     "id": "archive-museum",
+     "activity": 1,
+     "mossLevel": 0.25,
+     "headline": "아카이브 박물관, 오늘은 문을 일찍 엽니다"
+    }
+   ]
+  },
+  {
+   "_fake": true,
+   "generatedAt": "2026-12-17T00:05:00.000Z",
+   "timeOfDay": "morning",
+   "state": {
+    "weather": "storm",
+    "mood": "Storm warning: stay inside.",
+    "hotIssue": "시그널 타워 — 비트코인 ↑ +3.4%",
+    "metrics": {}
+   },
+   "newspaper": [
+    {
+     "title": "비트코인 (KRW) ↑ +3.4%",
+     "source": "Signal Tower",
+     "tone": "neutral"
+    },
+    {
+     "title": "코스피 ↓ −0.8%",
+     "source": "Signal Tower",
+     "tone": "neutral"
+    }
+   ],
+   "districts": [
+    {
+     "id": "npc-alley",
+     "activity": 1,
+     "mossLevel": 0.25,
+     "headline": "비트코인 지금 아니면 늦습니다"
+    },
+    {
+     "id": "engine-room",
+     "activity": 1,
+     "mossLevel": 0.25,
+     "headline": "[AI] Storm protocol update"
+    },
+    {
+     "id": "bridge-gate",
+     "activity": 1,
+     "mossLevel": 0.25,
+     "headline": "돔 바람막이 점검으로 브릿지 게이트가 붐빕니다"
+    }
+   ]
+  },
+  {
+   "_fake": true,
+   "generatedAt": "2026-12-18T00:05:00.000Z",
+   "timeOfDay": "morning",
+   "state": {
+    "weather": "aurora",
+    "mood": "돔 위로 오로라가 번집니다. 다들 고개를 듭니다.",
+    "hotIssue": "",
+    "metrics": {}
+   },
+   "newspaper": [
+    {
+     "title": "비트코인 (KRW) ↓ −3.1%",
+     "source": "Signal Tower",
+     "tone": "neutral"
+    }
+   ],
+   "districts": [
+    {
+     "id": "signal-tower",
+     "activity": 1,
+     "mossLevel": 0.25,
+     "headline": "오로라 구경 인파로 시그널 타워 전망대가 북적입니다"
+    },
+    {
+     "id": "engine-room",
+     "activity": 1,
+     "mossLevel": 0.25,
+     "headline": "엔진 룸 토론, 오늘 주제는 도시 조명입니다"
+    }
+   ]
+  }
+ ]
+}

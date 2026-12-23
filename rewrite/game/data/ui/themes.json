@@ -1,0 +1,7 @@
+{
+  "_about": "화면 테마 목록과 기본 테마. 실행 인자 --theme=아이디 또는 웹 주소 ?theme=아이디로 바꿔 볼 수 있다. 새 테마는 theme_아이디.json을 만들고 list에 넣는다.",
+  "src": "사용자 결정 2026-12-21: 디자이너 시안 3개(notes/design-mockup-proposals.md) 중 C(등불 수첩)를 고름. A·B는 만들지 않는다(코디네이터 지시)",
+  "trial": true,
+  "default": "c",
+  "list": ["c"]
+}

@@ -1,0 +1,281 @@
+{
+ "_about": "2편 첫 직장(정규직). 8직군 16진로 x 3직책. tiers의 보수·화술·경력은 GAME_DESIGN 4단계 2차 계산 '호텔 진로 시험 조건' 표(호텔 프런트 20만·30·60시간, 객실팀장 28만·50·480시간, 총지배인 40만·70·1,200시간)를 모든 진로에 같게 적용한 시험값이다. 호텔 밖 진로의 값과 일터 이름·위치는 기획에 없어 임시(trial). 근무 체력 48은 같은 표 '호텔은 8시간에 48'. 근무는 근무 완료 때 회당 지급(경제 B).",
+ "trial": true,
+ "src": "GAME_DESIGN 3단계 07 8개 직군과 기본 16개 진로 / 4단계 2차 계산 호텔 진로 시험 조건",
+ "shift": {
+  "start": "09:00",
+  "hours": 8,
+  "src": "4단계 2차 계산(호텔 09~17시)",
+  "trial": true
+ },
+ "income_days": {
+  "value": 30,
+  "src": "4단계 2차 계산('최근 30일 실수령액을 표시')",
+  "trial": true
+ },
+ "tiers_src": "첫 승진 50·480시간 → 40·160시간(DECISIONS 2026-12-21 1~3편 테스트 위임, GAME_DESIGN 2편 첫 승진, 시험값). 신규 모집은 open이 붙은 대표 3곳(모스 호텔·모아 마트·동틀 물류센터)만, 다른 곳 재직자는 출근·승진·퇴사 가능",
+ "tiers": [
+  {
+   "rank": 0,
+   "pay": 200000,
+   "hp": 48,
+   "need_ability": 30,
+   "need_hours": 60
+  },
+  {
+   "rank": 1,
+   "pay": 280000,
+   "hp": 48,
+   "need_ability": 40,
+   "need_hours": 160
+  },
+  {
+   "rank": 2,
+   "pay": 400000,
+   "hp": 48,
+   "need_ability": 70,
+   "need_hours": 1200
+  }
+ ],
+ "text": {
+  "intro_title": "정규직이 열렸어",
+  "intro_lines": [
+   "일 탭에서 정규직에 지원할 수 있어. 능력과 직군 경력이 조건에 닿으면 시험 없이 바로 입사해.",
+   "같은 직군의 알바와 정규직 근무는 모두 경력으로 쌓여. 승진하면 보수가 오르고, 이직해도 능력과 경력은 남아.",
+   "직책은 이직하면 새 직장의 첫 직책부터 시작해."
+  ],
+  "tip_btn": "알겠어",
+  "none": "아직 정규직이 아니야.",
+  "find": "정규직 찾기 ›",
+  "find_title": "정규직 공고",
+  "hired_title": "입사 {직책}",
+  "switched_title": "이직 {직책}",
+  "promoted_title": "승진 {직책}",
+  "quit_title": "퇴사했어",
+  "hired_line": "합격이야. 내일부터 {시각}에 나와 줘.",
+  "promote_line": "그동안 잘해 줬어. 오늘부터 {직책}을 맡아 줘.",
+  "quit_note": "능력과 직군 경력은 그대로 남아.",
+  "mismatch": "이 일터 직원이 아니야.",
+  "need_open": "첫 집이나 첫 정산 뒤에 열려.",
+  "work_btn": "출근 · {직책}",
+  "promote_btn": "승진 신청",
+  "apply_btn": "지원하기",
+  "switch_btn": "이직하기",
+  "quit_btn": "퇴사",
+  "view_btn": "채용 보기",
+  "info_btn": "내 직장",
+  "train_btn": "부족한 경력 쌓기",
+  "log_title": "직장 기록",
+  "pay_each": "회당 {금액}",
+  "src_note": "임시 대사: 합격·승진 한마디, 처음 열 때 안내 문구"
+ },
+ "list": [
+  {
+   "id": "hotel",
+   "open": true,
+   "group": "서비스",
+   "ability": "화술",
+   "titles": [
+    "호텔 프런트 직원",
+    "객실팀장",
+    "호텔 총지배인"
+   ],
+   "place": "hotel",
+   "tags": [
+    "service"
+   ]
+  },
+  {
+   "id": "travel",
+   "group": "서비스",
+   "ability": "매력",
+   "titles": [
+    "여행 상담원",
+    "여행 기획팀장",
+    "여행사 대표"
+   ],
+   "place": "travel_agency",
+   "tags": [
+    "service"
+   ]
+  },
+  {
+   "id": "mart",
+   "open": true,
+   "group": "유통",
+   "ability": "경제",
+   "titles": [
+    "매장 직원",
+    "점장",
+    "유통본부장"
+   ],
+   "place": "mart",
+   "tags": []
+  },
+  {
+   "id": "buying",
+   "group": "유통",
+   "ability": "경제",
+   "titles": [
+    "상품 매입 담당",
+    "구매팀장",
+    "유통회사 임원"
+   ],
+   "place": "trade_office",
+   "tags": []
+  },
+  {
+   "id": "office",
+   "group": "사무",
+   "ability": "지력",
+   "titles": [
+    "사무원",
+    "경영지원팀장",
+    "대기업 경영지원 임원"
+   ],
+   "place": "corp_hq",
+   "tags": []
+  },
+  {
+   "id": "bank",
+   "group": "사무",
+   "ability": "경제",
+   "titles": [
+    "은행 창구 직원",
+    "은행 지점장",
+    "은행 지역본부장"
+   ],
+   "place": "bank",
+   "tags": []
+  },
+  {
+   "id": "logistics",
+   "open": true,
+   "group": "현장",
+   "ability": "체력",
+   "titles": [
+    "물류 담당",
+    "출고 반장",
+    "물류센터장"
+   ],
+   "place": "logistics",
+   "tags": [
+    "physical"
+   ]
+  },
+  {
+   "id": "site",
+   "group": "현장",
+   "ability": "체력",
+   "titles": [
+    "현장 작업자",
+    "공사 반장",
+    "건설 현장소장"
+   ],
+   "place": "build_site",
+   "tags": [
+    "physical"
+   ]
+  },
+  {
+   "id": "kitchen",
+   "group": "외식",
+   "ability": "리더십",
+   "titles": [
+    "조리사",
+    "주방장",
+    "총주방장"
+   ],
+   "place": "kitchen",
+   "tags": []
+  },
+  {
+   "id": "bakery",
+   "group": "외식",
+   "ability": "감성",
+   "titles": [
+    "제빵사",
+    "수석 제빵사",
+    "베이커리 총괄"
+   ],
+   "place": "bakery",
+   "tags": []
+  },
+  {
+   "id": "publish",
+   "group": "창작",
+   "ability": "감성",
+   "titles": [
+    "출판 편집자",
+    "편집장",
+    "출판사 대표"
+   ],
+   "place": "publisher",
+   "tags": []
+  },
+  {
+   "id": "design",
+   "group": "창작",
+   "ability": "감성",
+   "titles": [
+    "디자이너",
+    "아트 디렉터",
+    "디자인 총괄"
+   ],
+   "place": "studio",
+   "tags": []
+  },
+  {
+   "id": "report",
+   "group": "공연",
+   "ability": "화술",
+   "titles": [
+    "방송 리포터",
+    "프로그램 진행자",
+    "간판 MC"
+   ],
+   "place": "broadcast",
+   "tags": [
+    "event"
+   ]
+  },
+  {
+   "id": "actor",
+   "group": "공연",
+   "ability": "매력",
+   "titles": [
+    "단역 배우",
+    "조연 배우",
+    "주연 배우"
+   ],
+   "place": "theater",
+   "tags": [
+    "event"
+   ]
+  },
+  {
+   "id": "dev",
+   "group": "기술",
+   "ability": "지력",
+   "titles": [
+    "개발자",
+    "개발팀장",
+    "기술 총괄"
+   ],
+   "place": "it_firm",
+   "tags": []
+  },
+  {
+   "id": "lab",
+   "group": "기술",
+   "ability": "지력",
+   "titles": [
+    "연구원",
+    "책임연구원",
+    "연구소장"
+   ],
+   "place": "lab",
+   "tags": []
+  }
+ ]
+}

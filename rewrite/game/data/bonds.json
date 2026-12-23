@@ -1,0 +1,259 @@
+{
+ "_about": "6편 인연과 휴일: 사람 탭 한 화면(연락처)에서 단골 일터의 사람에게 안부를 묻고, 식사·취미·여행 코스를 혼자 또는 친구 한 명과 간다. 같은 지출을 반복해 관계 실적을 쌓을 수 없고 무료 동행도 있다. 연애·결혼은 후속. 돈은 모두 게임 속 가상 돈이다.",
+ "src": "design/GAME_DESIGN 2026-12-22 첫 절 '6 인연과 휴일'(표·규칙·완료 대본·사진 산책 동행 표·H29·H30·'6편 휴일 선택과 기록'), DECISIONS 2026-12-22 '6편 QA 후속'·'테스트 6편 휴일 화면', ROADMAP 6편",
+ "trial": true,
+ "rules": {
+  "log_keep": 200,
+  "network_friend": 10,
+  "network_promise": 15,
+  "network_max": 100,
+  "src": "GAME_DESIGN '기록 기준' 인맥: 서로 다른 주민과의 첫 후속 대화 10점, 같은 인물과 그 뒤 약속까지 마치면 추가 15점, 100점 상한. log_keep(휴일 기록 보관 줄 수)은 Claude 임시",
+  "trial": true,
+  "happy_decay": {
+   "hour": 6,
+   "floor": 60,
+   "hi_at": 80,
+   "hi": 2,
+   "lo": 1,
+   "src": "[시험값] GAME_DESIGN 6: 사람 탭 개방 뒤 처음 맞는 06시부터 매일 한 번, 행복 61~79는 1, 80~100은 2 감소(DECISIONS 2026-12-22 5·6편 재측정: −2/−4에서 완화, 기준 80·기상 +3 유지), 자연 감소로 60 아래로 안 내림. 개방 전·옛 저장 과거분 소급 없음",
+   "trial": true
+  },
+  "sleep_bonus": {
+   "at": 80,
+   "hp": 3,
+   "src": "[시험값] GAME_DESIGN 6: 행복 80 이상으로 숙소·집에서 잠을 시작하면 기상 체력 +3(상한 적용), 수면 미리보기에 표시. 벤치·쓰러짐 제외",
+   "trial": true
+  }
+ },
+ "people": [
+  {
+   "id": "yunseo",
+   "name": "서윤서",
+   "short": "윤서",
+   "place": "cafe",
+   "places": [
+    "cafe"
+   ],
+   "tone": "cafe",
+   "about": "골목 카페 동료 · 손님 이름을 한 번에 외운다",
+   "course": "gukbap",
+   "reply": "네 이름은 첫날부터 외웠지. 국밥 먹으러 갈래?",
+   "done_with": "여기 사장님은 내 이름 대신 ‘깍두기 두 접시’로 기억해.",
+   "again_with": "오늘은 네 몫도 외우셨나 봐. 깍두기가 네 접시야.",
+   "src": "GAME_DESIGN 6 표(첫 답장·첫 동행 완료·다시 함께) 확정 대본, 인물 소개 881행"
+  },
+  {
+   "id": "dohyun",
+   "name": "유도현",
+   "short": "도현",
+   "place": "bookstore",
+   "places": [
+    "bookstore"
+   ],
+   "tone": "book",
+   "about": "책갈피 서점 · 누구나 읽기 쉬운 책을 만들고 싶어 한다",
+   "course": "reading",
+   "reply": "벤치 한쪽 비워 뒀어. 같이 읽자.",
+   "done_with": "책갈피에 누가 ‘여기부터 재밌음’이라고 써 놨어.",
+   "again_with": "‘여기부터 재밌음’ 밑에 누가 ‘앞도 재밌음’이라고 썼어.",
+   "src": "GAME_DESIGN 6 표(첫 답장·첫 동행 완료·다시 함께) 확정 대본, 인물 소개 883행"
+  },
+  {
+   "id": "bom",
+   "name": "최봄",
+   "short": "봄",
+   "place": "moonlight",
+   "places": [
+    "moonlight"
+   ],
+   "tone": "night",
+   "about": "달빛편의점 야간 근무 · 퇴근길의 소리를 녹음한다",
+   "course": "beach",
+   "reply": "이번엔 첫차 말고 파도 소리 담으러 갈래?",
+   "done_with": "파도보다 네가 모래 털던 소리가 더 크게 녹음됐어.",
+   "again_with": "이번엔 파도 소리 잘 담겼어. 중간에 갈매기가 한 소절 해.",
+   "src": "GAME_DESIGN 6 표(첫 답장·첫 동행 완료·다시 함께) 확정 대본, 인물 소개 880행"
+  },
+  {
+   "id": "boss",
+   "name": "사장님",
+   "short": "사장님",
+   "place": "market",
+   "places": [
+    "market"
+   ],
+   "tone": "market",
+   "about": "중앙시장 · 이주민의 첫 일거리를 챙겨 주는 동네 어른",
+   "course": "photo",
+   "reply": "장 끝나면 시장 한 바퀴 돌까? 사진도 좀 찍고.",
+   "done_with": "이게 다 빈 좌판인데 누가 뭘 팔았는지 다 보이네.",
+   "again_with": "저기 불 켜진 집 보이지? 저 집이 늘 제일 늦게 닫아.",
+   "src": "GAME_DESIGN 6 표(첫 답장·첫 동행 완료·다시 함께) 확정 대본 사진 산책 동행, 인물 소개 911행"
+  },
+  {
+   "id": "iyan",
+   "name": "정이안",
+   "short": "이안",
+   "place": "office_park",
+   "places": [
+    "office_park"
+   ],
+   "tone": "office",
+   "about": "시티오피스 · 야간 버스 노선을 조사한다. 본인은 길치다",
+   "course": "photo",
+   "reply": "표지판 사진 좀 찍으러 갈래요? 돌아올 때 보게요.",
+   "done_with": "이 표지판, 아까도 찍었는데요.",
+   "again_with": "오늘은 길 안 잃었어요. 사진을 거꾸로 넘기니까 되네요.",
+   "src": "GAME_DESIGN 6 표(첫 답장·첫 동행 완료·다시 함께) 확정 대본 사진 산책 동행, 인물 소개 917행"
+  },
+  {
+   "id": "dusik",
+   "name": "백두식",
+   "short": "두식",
+   "place": "warehouse",
+   "places": [
+    "warehouse",
+    "dock"
+   ],
+   "tone": "warehouse",
+   "about": "동부창고·화물부두 하역 반장 · 도시락을 나눠 먹는 게 낙이다",
+   "course": "photo",
+   "reply": "오늘은 가볍게 사진기만 들고 걷자고.",
+   "done_with": "사진 찍을 때도 나도 모르게 허리에 힘이 들어가네.",
+   "again_with": "이번엔 내가 찍어 줄게. 어깨 힘 좀 빼고.",
+   "src": "GAME_DESIGN 6 표(첫 답장·첫 동행 완료·다시 함께) 확정 대본 사진 산책 동행(두 곳 중 한 곳 단골이면 됨), 인물 소개 920행"
+  },
+  {
+   "id": "manbok",
+   "name": "장만복",
+   "short": "만복",
+   "place": "market_food",
+   "places": [
+    "market_food"
+   ],
+   "tone": "kitchen",
+   "about": "시장식당 주인 · 손글씨 메뉴판을 간직한다",
+   "course": "photo",
+   "reply": "산책 가세. 요새 간판 글씨 구경하는 맛이 있어.",
+   "done_with": "저 삐뚤한 ‘밥’ 자, 내가 써 준 거야.",
+   "again_with": "글씨는 그대로인데 가격만 세 번 덧칠했네.",
+   "src": "GAME_DESIGN 6 표(첫 답장·첫 동행 완료·다시 함께) 확정 대본 사진 산책 동행, 인물 소개 914행"
+  },
+  {
+   "id": "rahee",
+   "name": "진라희",
+   "short": "라희",
+   "place": "plaza",
+   "places": [
+    "plaza"
+   ],
+   "tone": "stage",
+   "about": "중앙광장 행사 진행자 · 언젠가 자기 쇼를 열고 싶어 한다",
+   "course": "photo",
+   "reply": "오늘은 객석에서 무대 한번 찍어 볼래요?",
+   "done_with": "맨 뒷줄에서도 제 손이 이렇게 잘 보여요?",
+   "again_with": "오늘은 객석을 찍었어요. 제가 늘 보는 풍경이에요.",
+   "src": "GAME_DESIGN 6 표(첫 답장·첫 동행 완료·다시 함께) 확정 대본 사진 산책 동행, 인물 소개 924행"
+  }
+ ],
+ "courses": [
+  {
+   "id": "gukbap",
+   "name": "시장 국밥",
+   "kind": "식사",
+   "minutes": 60,
+   "cost": 5000,
+   "hp": 0,
+   "happy": 5,
+   "full": 50,
+   "meal": true,
+   "done_solo": "뚝배기가 식기도 전에 공깃밥 바닥이 보였다.",
+   "src": "[시험값] GAME_DESIGN 6 표: 1시간 · 5,000원 · 체력 0 · 행복 +5(2026-12-22 +4→+5), 사 먹기 한 끼 포함(완료 시 포만 +50). 대사(done_solo)·동행 대사(사람별)는 GAME_DESIGN 6 완료 대본 확정",
+   "trial": true
+  },
+  {
+   "id": "reading",
+   "name": "벤치 독서",
+   "kind": "취미",
+   "minutes": 120,
+   "cost": 0,
+   "hp": -3,
+   "happy": 5,
+   "full": 0,
+   "done_solo": "책장을 한 장 넘길 때마다 무릎 위로 나뭇잎 그림자가 옮겨 왔다.",
+   "src": "[시험값] GAME_DESIGN 6 표: 2시간 · 무료 · 체력 −3 · 행복 +5. 대사(done_solo)·동행 대사(사람별)는 GAME_DESIGN 6 완료 대본 확정",
+   "trial": true
+  },
+  {
+   "id": "beach",
+   "name": "해변 여행",
+   "kind": "여행",
+   "minutes": 360,
+   "cost": 60000,
+   "hp": -12,
+   "happy": 15,
+   "full": 0,
+   "done_solo": "모래에 다음 휴일 날짜를 썼다. 파도가 먼저 지웠다.",
+   "src": "[시험값] GAME_DESIGN 6 표: 6시간 · 60,000원 · 체력 −12 · 행복 +15, 왕복 포함. 대사(done_solo)·동행 대사(사람별)는 GAME_DESIGN 6 완료 대본 확정",
+   "trial": true,
+   "again": {
+    "cost": 30000,
+    "happy": 10,
+    "src": "[시험값] GAME_DESIGN 6: 이번 인생 첫 완료까지 6만 원·+15, 이후 다회권 요금 매회 3만 원·+10(2026-12-22 +7→+10). 시간·체력 그대로, 혼자·동행 공통 완료 이력",
+    "trial": true
+   }
+  },
+  {
+   "id": "photo",
+   "name": "사진 산책",
+   "kind": "취미",
+   "minutes": 60,
+   "cost": 0,
+   "hp": -2,
+   "happy": 3,
+   "full": 0,
+   "done_solo": "사진 한구석에 늘 앉던 벤치가 들어왔다.",
+   "src": "[시험값] GAME_DESIGN 6 표: 혼자 사진 산책 1시간 · 무료 · 체력 −2 · 행복 +3. 대사(done_solo)·동행 대사(사람별)는 GAME_DESIGN 6 완료 대본 확정",
+   "trial": true
+  }
+ ],
+ "stages": {
+  "regular": "일터에서 만난 사이",
+  "friend": "친구",
+  "promise": "함께한 약속",
+  "src": "GAME_DESIGN 6 단계명 확정: 일터에서 만난 사이 → [안부 묻기] 후 친구 → 첫 동행 완료 후 함께한 약속"
+ },
+ "ui": {
+  "title": "사람",
+  "happy": "행복",
+  "contacts": "연락처",
+  "courses": "휴일 · 식사 · 취미 · 여행",
+  "courses_note": "혼자 가도 같은 생활 효과야. 친구와 처음 다녀오면 함께한 약속으로 남아. 왕복 포함, 각자 부담.",
+  "locked_hint": "일터에서 단골 도장을 받으면 그곳 사람에게 안부를 물을 수 있어.",
+  "ask": "안부 묻기",
+  "ask_log": "{이름}에게 안부를 물었다. 친구가 됐다.",
+  "solo": "혼자",
+  "with": "{이름과}",
+  "with_need": "{이름과} 가려면 {일터} 도장 → 안부",
+  "with_ask": "{이름}에게 안부를 물으면 같이 갈 수 있어",
+  "go": "출발",
+  "promise_log": "{이름과} {코스}. 함께한 약속으로 적었다.",
+  "solo_log": "혼자 {코스}.",
+  "again_log": "{이름과} {코스}.",
+  "last": "마지막 {때} · {코스}",
+  "never": "아직 함께한 일 없음",
+  "first_note": "처음 함께 다녀오면 '함께한 약속'으로 남아.",
+  "again_note": "다시 가면 생활 효과만 있어. 관계는 그대로야.",
+  "solo_note": "혼자 가도 생활 효과는 같아. 관계는 그대로야.",
+  "back_note": "왕복 포함 · 지금 있는 곳으로 돌아와.",
+  "split_note": "각자 부담이야. 네 몫만 내.",
+  "settle_note": "! 다녀오는 사이 정산이 있어: {때} · 청구 {돈}",
+  "recent": "최근 휴일",
+  "more_hint": "남은 연락처는 다른 일터에서 단골 도장을 받으면 열려.",
+  "collapse_note": "! 다녀오면 체력이 0이 돼서 쓰러져. {때} {거처}에서 깨어나 · 체력 {체력} · 행복 {행복} · {근무}부터 근무 가능",
+  "max_note": "(최대)",
+  "me_line": "현금 {돈} · 체력 {체력}",
+  "_src": "more_hint·collapse_note·max_note·me_line: GAME_DESIGN 6 '6편 휴일 선택과 기록'. 문장은 Claude 임시, sleep_line",
+  "sleep_line": "행복이 높아 푹 잤다. 체력 +{n} 포함"
+ }
+}

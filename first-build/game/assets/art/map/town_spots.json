@@ -1,0 +1,33 @@
+{
+  "_note": "동네 지도 장소 자리. 건물 입구 쪽 중심, 그림 가로·세로 0~1 비율. 2026-12-16 탑뷰(가파른 부감) 그림으로 다시 맞춤. 근거: design/research/art-research-top-view-map.md. 그림 담당",
+  "npc_alley": {
+    "bungeoppang_stall": [0.46, 0.79],
+    "basement_room": [0.18, 0.51],
+    "gukbap": [0.26, 0.25],
+    "bunsik": [0.73, 0.25],
+    "delivery_wait": [0.69, 0.79],
+    "alley_cafe": [0.83, 0.44],
+    "bus_stop": [0.15, 0.81],
+    "notice_board": [0.92, 0.81],
+    "market_corner": [0.80, 0.66],
+    "empty_shop": [0.68, 0.91],
+    "pharmacy": [0.15, 0.11],
+    "oneroom_hill": [0.75, 0.06],
+    "side_dish_shop": [0.13, 0.66],
+    "rooftop_deck": [0.90, 0.09]
+  },
+  "city_gate": {
+    "station_square": [0.50, 0.18],
+    "convenience": [0.11, 0.72],
+    "bike_queue": [0.12, 0.26],
+    "info_board": [0.50, 0.36],
+    "jjimjil": [0.86, 0.52],
+    "bank": [0.32, 0.70],
+    "realty": [0.20, 0.90],
+    "station_stall": [0.09, 0.53],
+    "underground_mall": [0.15, 0.41],
+    "bookstore": [0.55, 0.92],
+    "sundae_alley": [0.88, 0.85],
+    "shuttle_ticket": [0.89, 0.22]
+  }
+}

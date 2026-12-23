@@ -1,0 +1,6 @@
+{
+  "_source": "13_수치초안.md v1.1 9번(호감: 대화 +2, 밥 +5). need_hunger_notice는 잠정값(1단계와 같음).",
+  "_note": "대본 빈칸 {like.talk}, {like.meal}, {need.hunger_notice}(알바 결과 뒤 [밥 먹으러 가기]를 보이는 배고픔).",
+  "like": {"talk": 2, "meal": 5},
+  "need_hunger_notice": 50
+}

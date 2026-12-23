@@ -1,0 +1,129 @@
+{
+  "_note": "손으로 쓰는 흐름 표(대본 JSON이 아님). 어느 때 어떤 장면을 틀지: 목록에서 들어갈 수 있는(조건·간격·하루 상한·판) 첫 장면 하나. 목록 안의 목록은 '최근 본 것을 빼고 하나'(말풍선 묶음). 원고 first-version/scenes.md 0-3번 표를 옮긴 것. start: [시작] 뒤. here.<구역>: 장소 화면을 보일 때마다(도착, 장면 끝). toast.place: 장소 화면 말풍선(한 번짜리 안내). after.<행동>: 그 행동 직후. after.travel: 이동 직후. phone.open: 휴대폰 단추를 누를 때. app.<앱>: 그 앱을 열 때. after.collapse: 쓰러진 뒤(1나 장면, 없으면 개발 사건 카드). here.any 차례(1나): 돌아왔을 때 -> 첫 정산서 카드 / 주간 정산 알림 -> 아침 알림 묶음. morning_fold(1나, 2026-12-15): 새 날 첫 접속에는 이 장면들을 띄우지 않고 휴대폰 알림에만 접는다(notice = 줄을 알림 하나로, skip = 효과만, 날씨·소식은 아침 알림에 이미 있음). 그다음 오늘 카드 하나만 뜨고, 닫으면 남은 훅(첫 정산서, 사장님)을 잇는다. boss_rent(2026-12-16 QA B1): 첫 일 뒤 \"사장님 말 듣기\"를 안 골랐으면 NPC 골목 화면에 다시 들 때 튼다(장면 조건 job_count>=1 and !flag:rent_told, 한 번). 2026-12-16 라 묶음 변환: meal_done -> meal_done_bread/meal_done_gukbap(meal_skip은 선택지로만), after.job.dock 추가, 가방 물건 쓰기(act use.<물건>)는 after.use.<물건> 장면이 없으면 한 줄(board.item_ate), hunger_first는 배고픔 기준이라 boss_rent 선택지와 here.npc_alley에서. 장면 선택지 next \"after\"는 행동 뒤 after.<행동> 훅이 다음을 고른다.",
+  "hooks": {
+    "start": [
+      "day1_welcome"
+    ],
+    "here.any": [
+      "welcome_back",
+      "event_first_settle",
+      "noti_settle_weekly",
+      "day2_morning"
+    ],
+    "here.npc_alley": [
+      "boss_meet",
+      "boss_rent",
+      "hunger_first",
+      "day2_remember",
+      "settle_boss",
+      "ledger_cleared"
+    ],
+    "toast.place": [
+      "low_stamina_hint"
+    ],
+    "phone.open": [
+      "phone_first_open"
+    ],
+    "app.food": [
+      "app_food_first"
+    ],
+    "after.job.stall": [
+      "job_result_stall",
+      [
+        "bark_job_done_a",
+        "bark_job_done_b",
+        "bark_job_done_c"
+      ]
+    ],
+    "after.job.delivery": [
+      "job_result_delivery",
+      [
+        "bark_job_done_a",
+        "bark_job_done_b",
+        "bark_job_done_c"
+      ]
+    ],
+    "after.job.conv": [
+      "job_result_conv",
+      [
+        "bark_job_done_a",
+        "bark_job_done_b",
+        "bark_job_done_c"
+      ]
+    ],
+    "after.job.cafe": [
+      "job_result_cafe",
+      [
+        "bark_job_done_a",
+        "bark_job_done_b",
+        "bark_job_done_c"
+      ]
+    ],
+    "after.food.bread3": [
+      "meal_done_bread",
+      [
+        "bark_meal_a",
+        "bark_meal_b",
+        "bark_meal_c"
+      ]
+    ],
+    "after.food.gukbap": [
+      "meal_done_gukbap",
+      [
+        "bark_meal_a",
+        "bark_meal_b",
+        "bark_meal_c"
+      ]
+    ],
+    "after.food": [
+      [
+        "bark_meal_a",
+        "bark_meal_b",
+        "bark_meal_c"
+      ]
+    ],
+    "after.sleep": [
+      "day1_sleep",
+      [
+        "bark_sleep_a",
+        "bark_sleep_b",
+        "bark_sleep_c"
+      ]
+    ],
+    "after.travel": [
+      "home_zero_sleep",
+      [
+        "bark_move_a",
+        "bark_move_b",
+        "bark_move_c"
+      ]
+    ],
+    "after.collapse": [
+      "collapse_outside"
+    ],
+    "after.job.dock": [
+      "job_result_dock",
+      [
+        "bark_job_done_a",
+        "bark_job_done_b",
+        "bark_job_done_c"
+      ]
+    ]
+  },
+  "daily_reset": {
+    "counts": [
+      "job_count_today"
+    ],
+    "flags": [
+      "food_bonus_today",
+      "weather_hint_seen_today",
+      "morning_seen"
+    ],
+    "vars": []
+  },
+  "morning_fold": {
+    "welcome_back": "notice",
+    "noti_settle_weekly": "notice",
+    "day2_morning": "skip"
+  }
+}

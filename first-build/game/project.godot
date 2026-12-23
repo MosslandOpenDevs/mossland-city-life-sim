@@ -1,0 +1,35 @@
+; 모스랜드시티 고도 프로젝트 (Godot 4.7.2)
+; 화면: 세로 9:16, 기준 720x1280 (기획/기획서/10_화면과_대화.md 1번)
+
+config_version=5
+
+[application]
+
+config/name="MossLandCity"
+config/description="모스랜드 시티 인생 시뮬레이션 + 비주얼 노벨 (큰 줄기 첫 판 1가)"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.051, 0.071, 0.125, 1)
+boot_splash/show_image=false
+
+[autoload]
+
+SaveStore="*res://core/save_store.gd"
+Game="*res://core/game.gd"
+Sfx="*res://core/sfx.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/size/window_width_override=450
+window/size/window_height_override=800
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.051, 0.071, 0.125, 1)

@@ -1,0 +1,42 @@
+{
+  "_source": "16_큰줄기_첫판.md 6-1·6-2(휴대폰 앱), 9번(1가 지도·알림, 1나 맛집·일자리 더함). 17_화면_첫판.md 5번. 2026-12-15 홈 UI 회의: 지도는 아래 바로 옮기고, 알림은 휴대폰 판 앱 칸 아래 목록으로.",
+  "_note": "휴대폰(모스폰) 앱. 2026-12-16 진짜 휴대폰 모양(design/research/art-research-phone.md 1안): dock true는 아래 고정 줄, 나머지는 4열 격자. art는 앱 그림(바탕 없이 그림만), color는 코드가 그리는 둥근 바탕 단색. stage가 지금 판보다 뒤인 앱은 보이지 않는다(되지 않는 앱을 두지 않음). 이름은 text/ui_ko.json phone.apps.<id>. 앱을 열 때 훅 app.<id>(hooks.json).",
+  "apps": [
+    {
+      "id": "news",
+      "stage": "",
+      "dock": true,
+      "art": "res://assets/art/phone/app_news.png",
+      "color": "#5D6BE0"
+    },
+    {
+      "id": "food",
+      "stage": "1b",
+      "art": "res://assets/art/phone/app_food.png",
+      "color": "#FF9F43"
+    },
+    {
+      "id": "jobs",
+      "stage": "1b",
+      "art": "res://assets/art/phone/app_job.png",
+      "color": "#2BA89B"
+    },
+    {
+      "id": "bank",
+      "stage": "2"
+    },
+    {
+      "id": "market",
+      "stage": "2"
+    },
+    {
+      "id": "invest",
+      "stage": "2"
+    },
+    {
+      "id": "realty",
+      "stage": "3"
+    }
+  ],
+  "wallpaper": "res://assets/art/phone/wallpaper_520.webp"
+}
