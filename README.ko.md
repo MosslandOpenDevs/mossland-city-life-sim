@@ -1,6 +1,11 @@
 # 모스랜드시티 인생 시뮬레이션 (중단한 이전 버전)
 
-[English](README.md) · [자료 출처](NOTICE.md)
+<!-- opendevs-badges:start -->
+![Status: Archive](https://img.shields.io/badge/Status-Archive-64748b?style=flat)
+[![License (code): MIT](https://img.shields.io/badge/License%20%28code%29-MIT-64748b?style=flat)](https://github.com/MosslandOpenDevs/mossland-city-life-sim/blob/main/LICENSE)
+<!-- opendevs-badges:end -->
+
+[English](README.md) · [자료 출처](NOTICE.md) · [MIT 라이선스](LICENSE)
 
 [모스랜드시티](https://city.moss.land)를 게임으로 만들어 보려던 첫 시도들입니다. 2026년 12월 15일부터 22일까지 만들었고, **중단했습니다.** 완성품이 아니라 무엇을 만들었고 왜 중단했는지 남기는 기록입니다.
 
@@ -22,6 +27,8 @@
 | 첫 판 | | |
 |---|---|---|
 | ![첫 판 1](docs/first-1.png) | ![첫 판 2](docs/first-2.png) | ![첫 판 3](docs/first-3.png) |
+
+*참고: 첫 판 화면에는 AI 생성 이미지(GPT image)가 포함되어 있습니다. 자세한 출처는 [NOTICE.md](NOTICE.md)를 참고하세요.*
 
 | 다시 쓴 판 | | |
 |---|---|---|
@@ -86,4 +93,4 @@
 
 ---
 
-작성 방식: AI가 돕고 사람이 검토함 (AI-assisted · human-reviewed)
+작성 방식: **AI 보조 · 발행 전 사람 검토 예정** · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

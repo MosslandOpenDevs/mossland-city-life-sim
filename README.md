@@ -1,5 +1,10 @@
 # Mossland City Life Sim (archived prototypes)
 
+<!-- opendevs-badges:start -->
+![Status: Archive](https://img.shields.io/badge/Status-Archive-64748b?style=flat)
+[![License (code): MIT](https://img.shields.io/badge/License%20%28code%29-MIT-64748b?style=flat)](https://github.com/MosslandOpenDevs/mossland-city-life-sim/blob/main/LICENSE)
+<!-- opendevs-badges:end -->
+
 Two shelved attempts at turning [Mossland City](https://city.moss.land) into a game. Built 15–22 December 2026, then dropped. This repository keeps the code and a short record of what was built and why it was shelved.
 
 [한국어](README.ko.md) · [Notices](NOTICE.md) · [MIT License](LICENSE)
@@ -22,6 +27,8 @@ The design was rewritten from scratch and rebuilt. You pick one of eight charact
 | First build | | |
 |---|---|---|
 | ![first build 1](docs/first-1.png) | ![first build 2](docs/first-2.png) | ![first build 3](docs/first-3.png) |
+
+*Note: First build screenshots include AI-generated images (GPT image). See [NOTICE.md](NOTICE.md).*
 
 | Rewrite | | |
 |---|---|---|
@@ -90,4 +97,4 @@ See [NOTICE.md](NOTICE.md) for where the images, sound effects, fonts and record
 
 ---
 
-Authoring: AI-assisted · human-reviewed
+Authoring: **AI-assisted · human review pending before publication** · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
